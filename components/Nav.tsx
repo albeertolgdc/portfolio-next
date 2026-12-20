@@ -31,13 +31,13 @@ export default function Nav({ lang }: { lang: Lang }) {
     <nav>
       <div className="progress" style={{ transform: `scaleX(${progress})` }} />
       <div className="container">
-        <Link className="brand" href={`/${lang}`} onClick={() => { const t = taps + 1; setTaps(t); if (t >= 3) { setTaps(0);
+        <Link className="brand" href={`/${lang}`} onClick={(e) => { const t = taps + 1; setTaps(t); if (t >= 3) { setTaps(0);
           const canvas = document.createElement("canvas");
           canvas.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:80";
           canvas.width = innerWidth; canvas.height = innerHeight; document.body.appendChild(canvas);
           const ctx = canvas.getContext("2d")!;
           const colors = ["#ff5a78", "#ffb86b", "#ff2e63", "#ffffff", "#c77dff"];
-          const parts = Array.from({ length: 340 }, () => ({ x: 60, y: 40, vx: (Math.random() - .2) * 24, vy: (Math.random() - .75) * 21, r: 1.5 + Math.random() * 3.5, c: colors[Math.floor(Math.random() * colors.length)] }));
+          const rect = (e.currentTarget as HTMLElement).querySelector("img")!.getBoundingClientRect(); const ox = rect.left + rect.width / 2, oy = rect.top + rect.height / 2; const parts = Array.from({ length: 420 }, () => { const a = Math.random() * Math.PI * 2, sp = 4 + Math.random() * 17; return { x: ox, y: oy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3, r: 1.5 + Math.random() * 3.5, c: colors[Math.floor(Math.random() * colors.length)] }; });
           const start = performance.now();
           const tick = (now: number) => { const el = (now - start) / 1000; ctx.clearRect(0, 0, canvas.width, canvas.height);
             for (const q of parts) { q.vy += .3; q.x += q.vx; q.y += q.vy; q.vx *= .985;
