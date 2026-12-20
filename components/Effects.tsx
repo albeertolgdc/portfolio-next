@@ -61,3 +61,21 @@ export function BackToTop({ lang }: { lang: string }) {
   if (!show) return null;
   return <button className="backtop" aria-label={lang === "es" ? "Volver arriba" : "Back to top"} onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>↑</button>;
 }
+
+export function Wow() {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const glow = document.createElement("div"); glow.className = "cursor-glow"; document.body.appendChild(glow);
+    const move = (e: PointerEvent) => { glow.style.transform = `translate(${e.clientX - 220}px,${e.clientY - 220}px)`; };
+    window.addEventListener("pointermove", move);
+    const hero = document.querySelector<HTMLElement>(".hero h1");
+    const onScroll = () => { if (hero) { const y = Math.min(window.scrollY, 600); hero.style.transform = `translateY(${y * 0.25}px) scale(${1 + y / 3000})`; hero.style.letterSpacing = `${y / 220}px`; hero.style.opacity = `${1 - y / 900}`; } };
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    const cards = document.querySelectorAll<HTMLElement>(".card");
+    const tilt = (e: PointerEvent) => { const c = e.currentTarget as HTMLElement; const r = c.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(800px) rotateX(${-y * 7}deg) rotateY(${x * 7}deg) translateY(-4px)`; };
+    const untilt = (e: PointerEvent) => { (e.currentTarget as HTMLElement).style.transform = ""; };
+    cards.forEach((c) => { c.addEventListener("pointermove", tilt); c.addEventListener("pointerleave", untilt); });
+    return () => { glow.remove(); window.removeEventListener("pointermove", move); window.removeEventListener("scroll", onScroll); cards.forEach((c) => { c.removeEventListener("pointermove", tilt); c.removeEventListener("pointerleave", untilt); }); };
+  }, []);
+  return null;
+}

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { content, type Lang } from "@/data/content";
 import Nav from "@/components/Nav";
-import { HeroCanvas, Reveal, BackToTop } from "@/components/Effects";
+import { HeroCanvas, Reveal, BackToTop, Wow } from "@/components/Effects";
 import { ModelViewer } from "@/components/Widgets";
 import Gallery from "@/components/Gallery";
 import ContactForm from "@/components/ContactForm";
@@ -13,7 +13,7 @@ export default function Home({ lang }: { lang: Lang }) {
   return (
     <>
       <Nav lang={lang} />
-      <Reveal />
+      <Reveal /><Wow />
       <header className="hero"><HeroCanvas />
         <div className="reveal">
           <h1>DIGITAL<br />ALCHEMY</h1>
@@ -21,7 +21,7 @@ export default function Home({ lang }: { lang: Lang }) {
           <a className="btn" href="#projects">{t.heroCta}</a>
         </div>
       </header>
-      <section id="about" data-reveal><div className="container"><div className="about">
+      <section id="about" data-reveal data-num="01"><div className="container"><div className="about">
         <p className="kicker">{t.aboutKicker}</p>
         <img src="/assets/Foto150x150.png" alt="Alberto López" width={150} height={150} />
         <h2>{t.aboutTitle}<br /><span style={{ color: "#888" }}>{t.aboutRole}</span></h2>
@@ -31,7 +31,9 @@ export default function Home({ lang }: { lang: Lang }) {
         <p><a href={lang === "es" ? "/assets/docs/CV%20en%20espa%C3%B1ol.pdf" : "/assets/docs/CV%20in%20English.pdf"} target={lang === "es" ? "_blank" : undefined} rel={lang === "es" ? "noreferrer" : undefined} style={{ borderBottom: "1px solid #666", textDecoration: "none", paddingBottom: 4 }}>{lang === "es" ? "Descargar CV completo" : "Download full CV"} →</a></p>
         <a className="btn solid" href="mailto:alberto.lopezgdc@gmail.com">{t.contact}</a>
       </div></div></section>
-      <section id="projects" data-reveal><div className="container">
+      <div className="marquee" aria-hidden="true"><div className="marquee-track">{Array.from({length:2}).map((_,k)=>(<span key={k}>UNITY ✦ FIGMA ✦ RIVE ✦ BLENDER ✦ SUBSTANCE PAINTER ✦ C# ✦ FIREBASE ✦ WCAG ✦&nbsp;</span>))}</div></div>
+      <section className="manifesto" data-reveal><div className="container"><p className="manifesto-text">{lang === "es" ? "Diseño interfaces que se sienten vivas." : "I design interfaces that feel alive."}</p><p className="signature">— BERTYY</p></div></section>
+      <section id="projects" data-reveal data-num="02"><div className="container">
         <h2 style={{ fontSize: "2.6rem" }}>{t.projectsTitle}</h2>
         <div className="grid">
           <article className="card" data-reveal>
@@ -56,18 +58,18 @@ export default function Home({ lang }: { lang: Lang }) {
           </article>
         </div>
       </div></section>
-      <section id="lab" data-reveal><div className="container">
+      <section id="lab" data-reveal data-num="03"><div className="container">
         <h2 style={{ fontSize: "2.6rem" }}>{t.labTitle}</h2><p style={{ color: "var(--muted)" }}>{t.labBody}</p>
         <div className="grid">
           <article className="card" data-reveal><ModelViewer src="/assets/models/TerrenoTexture.glb" alt="Crystal Terrain 3D model" /><h3>Crystal Terrain</h3><div><span className="tag">Blender</span><span className="tag">Substance Painter</span></div></article>
           <article className="card" data-reveal><ModelViewer src="/assets/models/PincelFin.glb" alt="Brush Prop 3D model" /><h3>Brush Prop</h3><div><span className="tag">Blender</span><span className="tag">Substance Painter</span></div></article>
         </div>
       </div></section>
-      <section id="concept" data-reveal><div className="container">
+      <section id="concept" data-reveal data-num="04"><div className="container">
         <h2 style={{ fontSize: "2.6rem" }}>{t.conceptTitle}</h2>
         <Gallery lang={lang} />
       </div></section>
-      <section id="skills" data-reveal><div className="container">
+      <section id="skills" data-reveal data-num="05"><div className="container">
         <h2>{lang === "es" ? "Habilidades y herramientas" : "Skills & tools"}</h2>
         <div className="grid">
           <article className="card" data-reveal><h3>UI / UX</h3><p>{lang === "es" ? "Diseño de interfaces de juego, sistemas UI en Unity y accesibilidad WCAG." : "Game interface design, Unity UI systems and WCAG accessibility."}</p><div><span className="tag">Unity UI</span><span className="tag">Figma</span><span className="tag">Rive</span></div></article>

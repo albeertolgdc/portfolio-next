@@ -9,6 +9,7 @@ export default function Nav({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
   const [progress, setProgress] = useState(0);
+  const [taps, setTaps] = useState(0);
   useEffect(() => {
     const onScroll = () => {
       const h = document.documentElement;
@@ -30,7 +31,7 @@ export default function Nav({ lang }: { lang: Lang }) {
     <nav>
       <div className="progress" style={{ transform: `scaleX(${progress})` }} />
       <div className="container">
-        <Link className="brand" href={`/${lang}`}><img src="/assets/logo.png" alt="" width={34} height={34} style={{ verticalAlign: "middle", marginRight: 8, borderRadius: 6 }} />BERTYY <span>WORKS</span></Link>
+        <Link className="brand" href={`/${lang}`} onClick={() => { const t = taps + 1; setTaps(t); if (t >= 3) { setTaps(0); for (let i = 0; i < 42; i++) { const s = document.createElement("span"); s.className = "burst"; s.style.left = `${40 + Math.random() * 60}px`; s.style.top = "30px"; s.style.setProperty("--dx", `${(Math.random() - .5) * 420}px`); s.style.setProperty("--dy", `${Math.random() * 380}px`); document.body.appendChild(s); setTimeout(() => s.remove(), 1300); } } }}><img src="/assets/logo.png" alt="" width={34} height={34} style={{ verticalAlign: "middle", marginRight: 8, borderRadius: 6 }} />BERTYY <span>WORKS</span></Link>
         <div className={`navlinks${open ? " open" : ""}`}>
           {links.map(([id, label]) => (
             <a key={id} className={`navlink${active === id ? " active" : ""}`} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>
