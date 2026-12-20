@@ -97,3 +97,25 @@ export function Cursor() {
   }, []);
   return null;
 }
+
+export function ScrambleMagnetic() {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&@$";
+    const obs = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return; obs.unobserve(e.target);
+      const el = e.target as HTMLElement; const final = el.dataset.text || el.textContent || ""; el.dataset.text = final;
+      let frame = 0; const total = 26;
+      const iv = setInterval(() => { frame++;
+        el.textContent = final.split("").map((c, i) => c === " " || i < (frame / total) * final.length ? c : chars[Math.floor(Math.random() * chars.length)]).join("");
+        if (frame >= total) { el.textContent = final; clearInterval(iv); } }, 34);
+    }), { threshold: 0.5 });
+    document.querySelectorAll("section h2").forEach((h) => obs.observe(h));
+    const btns = document.querySelectorAll<HTMLElement>(".btn");
+    const mag = (e: PointerEvent) => { const b = e.currentTarget as HTMLElement; const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px,${(e.clientY - r.top - r.height / 2) * .32}px)`; };
+    const unmag = (e: PointerEvent) => { (e.currentTarget as HTMLElement).style.transform = ""; };
+    btns.forEach((b) => { b.addEventListener("pointermove", mag); b.addEventListener("pointerleave", unmag); });
+    return () => { obs.disconnect(); btns.forEach((b) => { b.removeEventListener("pointermove", mag); b.removeEventListener("pointerleave", unmag); }); };
+  }, []);
+  return null;
+}

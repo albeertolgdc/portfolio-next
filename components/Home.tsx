@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { content, type Lang } from "@/data/content";
 import Nav from "@/components/Nav";
-import { HeroCanvas, Reveal, BackToTop, Wow, Preloader, Cursor } from "@/components/Effects";
+import { HeroCanvas, Reveal, BackToTop, Wow, Preloader, Cursor, ScrambleMagnetic } from "@/components/Effects";
 import { ModelViewer } from "@/components/Widgets";
 import Gallery from "@/components/Gallery";
 import ContactForm from "@/components/ContactForm";
@@ -13,7 +13,7 @@ export default function Home({ lang }: { lang: Lang }) {
   return (
     <>
       <Nav lang={lang} />
-      <Preloader /><Cursor /><Reveal /><Wow />
+      <Preloader /><Cursor /><Reveal /><Wow /><ScrambleMagnetic />
       <header className="hero"><HeroCanvas />
         <div className="reveal">
           <h1>DIGITAL<br />ALCHEMY</h1>
@@ -27,6 +27,7 @@ export default function Home({ lang }: { lang: Lang }) {
         <h2>{t.aboutTitle}<br /><span style={{ color: "#888" }}>{t.aboutRole}</span></h2>
         <p>{t.aboutBody}</p>
         <p>Madrid, ES · {lang === "es" ? "Esp / Eng" : "Spanish / English"} · URJC</p>
+        <p><span className="available"><span className="dot-live" />{lang === "es" ? "Disponible para prácticas" : "Available for internships"}</span></p>
         <p><a className="btn" style={{ borderRadius: 999 }} href="https://www.artstation.com/albeertolgc" target="_blank" rel="noreferrer">ArtStation Portfolio ↗</a></p>
         <p><a href={lang === "es" ? "/assets/docs/CV%20en%20espa%C3%B1ol.pdf" : "/assets/docs/CV%20in%20English.pdf"} target={lang === "es" ? "_blank" : undefined} rel={lang === "es" ? "noreferrer" : undefined} style={{ borderBottom: "1px solid #666", textDecoration: "none", paddingBottom: 4 }}>{lang === "es" ? "Descargar CV completo" : "Download full CV"} →</a></p>
         <a className="btn solid" href="mailto:alberto.lopezgdc@gmail.com">{t.contact}</a>
@@ -68,6 +69,15 @@ export default function Home({ lang }: { lang: Lang }) {
       <section id="concept" data-reveal data-num="04"><div className="container">
         <h2 style={{ fontSize: "2.6rem" }}>{t.conceptTitle}</h2>
         <Gallery lang={lang} />
+        <div className="strip" aria-label="Art strip">{["Bonnie/conejito.jpg","Catpuccino/GabrielGDD.png","mew-hd.jpg","pip-hd.jpg","mimi-hd.jpg","chicoherido.jpg"].map((f)=>(<img key={f} src={`/assets/2D/${f}`} alt="" loading="lazy" />))}</div>
+      </div></section>
+      <section id="journey" data-reveal><div className="container">
+        <h2>{lang === "es" ? "Mi trayectoria" : "My journey"}</h2>
+        <ol className="timeline">
+          <li><strong>2022</strong><span>{lang === "es" ? "Empiezo el grado de Diseño y Desarrollo de Videojuegos en la URJC" : "Start my Video Game Design and Development degree at URJC"}</span></li>
+          <li><strong>2025</strong><span>{lang === "es" ? "Catpuccino y MiouPet con Mango Studio: UI, personajes, gameplay y backend" : "Catpuccino and MiouPet with Mango Studio: UI, characters, gameplay and backend"}</span></li>
+          <li><strong>2026</strong><span>{lang === "es" ? "Cuarto curso y búsqueda de prácticas como Technical UI Artist" : "Fourth year, seeking an internship as a Technical UI Artist"}</span></li>
+        </ol>
       </div></section>
       <section id="skills" data-reveal data-num="05"><div className="container">
         <h2>{lang === "es" ? "Habilidades y herramientas" : "Skills & tools"}</h2>
