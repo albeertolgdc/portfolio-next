@@ -22,6 +22,7 @@ export default function CaseStudy({ lang }: { lang: Lang }) {
       <img className="hero-img" src="/assets/2D/Catpuccino/GabrielGDD.png" alt="Gabriel character design and expressions" />
       <h2>{lang === "es" ? "Aportaciones" : "Contributions"}</h2>
       <ul>{t.catpuccino.contributions.map((c) => <li key={c}>{c}</li>)}</ul>
+      <h2>{lang === "es" ? "Proceso visual" : "Visual process"}</h2><div className="gallery"><figure><img src="/assets/2D/bannerfinal.png" alt="Catpuccino key art" loading="lazy" /><figcaption>Key art</figcaption></figure><figure><img src="/assets/UI.gif" alt="UI flow" loading="lazy" /><figcaption>UI flow</figcaption></figure></div>
       <h2>{lang === "es" ? "Resultado" : "Result"}</h2>
       <p>{t.catpuccino.result}</p>
       <div><span className="tag">Unity UI</span><span className="tag">UX Design</span><span className="tag">Clip Studio Paint</span></div>
@@ -44,7 +45,7 @@ export function MiouPetCase({ lang }: { lang: Lang }) {
       <p>{es ? "Crear una mascota virtual para Android con un minijuego físico controlado por inclinación y una clasificación mundial en tiempo real." : "Build an Android virtual pet with a tilt-controlled physics minigame and a real-time global leaderboard."}</p>
       <h2>{es ? "Aportaciones" : "Contributions"}</h2>
       <ul>{t.mioupet.contributions.map((c) => <li key={c}>{c}</li>)}</ul>
-      <h2>{es ? "Proceso visual" : "Visual process"}</h2><div className="gallery"><figure><img src="/assets/2D/bannerfinal.png" alt="Catpuccino key art" loading="lazy" /><figcaption>Key art</figcaption></figure><figure><img src="/assets/UI.gif" alt="UI flow" loading="lazy" /><figcaption>UI flow</figcaption></figure></div><h2>{es ? "Resultado" : "Result"}</h2>
+<h2>{es ? "Resultado" : "Result"}</h2>
       <p>{es ? "Minijuego de «Lluvia de Comida» jugable con acelerómetro y ranking online persistente en la nube." : "A playable «Food Rain» minigame with accelerometer controls and a persistent cloud ranking."}</p>
       <div><span className="tag">Unity</span><span className="tag">Firebase</span><span className="tag">C#</span></div>
       <p style={{ marginTop: "2rem" }}><a className="btn" href="https://mangostudiourjc.itch.io/mioupet" target="_blank" rel="noreferrer">{t.download} ↗</a></p>
