@@ -31,7 +31,21 @@ export default function Nav({ lang }: { lang: Lang }) {
     <nav>
       <div className="progress" style={{ transform: `scaleX(${progress})` }} />
       <div className="container">
-        <Link className="brand" href={`/${lang}`} onClick={() => { const t = taps + 1; setTaps(t); if (t >= 3) { setTaps(0); for (let i = 0; i < 42; i++) { const s = document.createElement("span"); s.className = "burst"; s.style.left = `${40 + Math.random() * 60}px`; s.style.top = "30px"; s.style.setProperty("--dx", `${(Math.random() - .5) * 420}px`); s.style.setProperty("--dy", `${Math.random() * 380}px`); document.body.appendChild(s); setTimeout(() => s.remove(), 1300); } } }}><img src="/assets/logo.png" alt="" width={34} height={34} style={{ verticalAlign: "middle", marginRight: 8, borderRadius: 6 }} />BERTYY <span>WORKS</span></Link>
+        <Link className="brand" href={`/${lang}`} onClick={() => { const t = taps + 1; setTaps(t); if (t >= 3) { setTaps(0);
+          const canvas = document.createElement("canvas");
+          canvas.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:80";
+          canvas.width = innerWidth; canvas.height = innerHeight; document.body.appendChild(canvas);
+          const ctx = canvas.getContext("2d")!;
+          const colors = ["#ff5a78", "#ffb86b", "#ff2e63", "#ffffff", "#c77dff"];
+          const parts = Array.from({ length: 340 }, () => ({ x: 60, y: 40, vx: (Math.random() - .2) * 24, vy: (Math.random() - .75) * 21, r: 1.5 + Math.random() * 3.5, c: colors[Math.floor(Math.random() * colors.length)] }));
+          const start = performance.now();
+          const tick = (now: number) => { const el = (now - start) / 1000; ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const q of parts) { q.vy += .3; q.x += q.vx; q.y += q.vy; q.vx *= .985;
+              ctx.globalAlpha = Math.max(0, 1 - el / 2.2); ctx.fillStyle = q.c; ctx.shadowColor = q.c; ctx.shadowBlur = 12;
+              ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, Math.PI * 2); ctx.fill(); }
+            if (el < 2.3) requestAnimationFrame(tick); else canvas.remove(); };
+          requestAnimationFrame(tick);
+        } }}><img src="/assets/logo.png" alt="" width={34} height={34} style={{ verticalAlign: "middle", marginRight: 8, borderRadius: 6 }} />BERTYY <span>WORKS</span></Link>
         <div className={`navlinks${open ? " open" : ""}`}>
           {links.map(([id, label]) => (
             <a key={id} className={`navlink${active === id ? " active" : ""}`} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>
