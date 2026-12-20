@@ -28,7 +28,7 @@ export default function Home({ lang }: { lang: Lang }) {
         <p>{t.aboutBody}</p>
         <p>Madrid, ES · {lang === "es" ? "Esp / Eng" : "Spanish / English"} · URJC</p>
         <p><a className="btn" style={{ borderRadius: 999 }} href="https://www.artstation.com/albeertolgc" target="_blank" rel="noreferrer">ArtStation Portfolio ↗</a></p>
-        <p><a href="https://albeertolgdc.github.io/assets/docs/CV_Alberto_Lopez.pdf" target="_blank" rel="noreferrer" style={{ borderBottom: "1px solid #666", textDecoration: "none", paddingBottom: 4 }}>{lang === "es" ? "Descargar CV Completo" : "Download full CV"} →</a></p>
+        <p><a href={lang === "es" ? "https://albeertolgdc.github.io/assets/docs/CV_Alberto_Lopez.pdf" : "https://albeertolgdc.github.io/assets/docs/CV_Alberto_Lopez_EN.pdf"} target="_blank" rel="noreferrer" style={{ borderBottom: "1px solid #666", textDecoration: "none", paddingBottom: 4 }}>{lang === "es" ? "Descargar CV Completo" : "Download full CV"} →</a></p>
         <a className="btn solid" href="mailto:alberto.lopezgdc@gmail.com">{t.contact}</a>
       </div></div></section>
       <section id="projects" data-reveal><div className="container">
@@ -66,6 +66,14 @@ export default function Home({ lang }: { lang: Lang }) {
       <section id="concept" data-reveal><div className="container">
         <h2 style={{ fontSize: "2.6rem" }}>{t.conceptTitle}</h2>
         <Gallery lang={lang} />
+      </div></section>
+      <section id="skills" data-reveal><div className="container">
+        <h2>{lang === "es" ? "Habilidades y herramientas" : "Skills & tools"}</h2>
+        <div className="grid">
+          <article className="card" data-reveal><h3>UI / UX</h3><p>{lang === "es" ? "Diseño de interfaces de juego, sistemas UI en Unity y accesibilidad WCAG." : "Game interface design, Unity UI systems and WCAG accessibility."}</p><div><span className="tag">Unity UI</span><span className="tag">Figma</span><span className="tag">Rive</span></div></article>
+          <article className="card" data-reveal><h3>{lang === "es" ? "Desarrollo" : "Development"}</h3><p>{lang === "es" ? "Gameplay, backend y servicios en la nube para juegos móviles." : "Gameplay, backend and cloud services for mobile games."}</p><div><span className="tag">C#</span><span className="tag">Firebase</span><span className="tag">Git</span></div></article>
+          <article className="card" data-reveal><h3>3D & 2D</h3><p>{lang === "es" ? "Modelado, texturizado PBR, concept art y diseño de personajes." : "Modeling, PBR texturing, concept art and character design."}</p><div><span className="tag">Blender</span><span className="tag">Substance Painter</span><span className="tag">Photoshop</span></div></article>
+        </div>
       </div></section>
       <ContactForm lang={lang} />
       <footer><div className="container">

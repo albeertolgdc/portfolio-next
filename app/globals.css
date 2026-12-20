@@ -86,3 +86,6 @@ nav a.navlink.active { color:#fff; border-bottom:2px solid #ff5a78; }
 .contact-form input, .contact-form textarea { background:#111; border:1px solid var(--line); border-radius:8px; color:#fff; padding:.7rem .9rem; font:inherit; }
 .contact-form button { justify-self:center; cursor:pointer; }
 .case img.hero-img { max-height:72vh; object-fit:contain; }
+main, section { animation:pagein .5s ease both; }
+@keyframes pagein { from{opacity:0} to{opacity:1} }
+@media (prefers-reduced-motion: reduce){ main,section{animation:none} }

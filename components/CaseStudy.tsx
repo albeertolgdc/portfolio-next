@@ -44,7 +44,7 @@ export function MiouPetCase({ lang }: { lang: Lang }) {
       <p>{es ? "Crear una mascota virtual para Android con un minijuego físico controlado por inclinación y una clasificación mundial en tiempo real." : "Build an Android virtual pet with a tilt-controlled physics minigame and a real-time global leaderboard."}</p>
       <h2>{es ? "Aportaciones" : "Contributions"}</h2>
       <ul>{t.mioupet.contributions.map((c) => <li key={c}>{c}</li>)}</ul>
-      <h2>{es ? "Resultado" : "Result"}</h2>
+      <h2>{es ? "Proceso visual" : "Visual process"}</h2><div className="gallery"><figure><img src="https://albeertolgdc.github.io/assets/2D/bannerfinal.png" alt="Catpuccino key art" loading="lazy" /><figcaption>Key art</figcaption></figure><figure><img src="https://albeertolgdc.github.io/assets/UI.gif" alt="UI flow" loading="lazy" /><figcaption>UI flow</figcaption></figure></div><h2>{es ? "Resultado" : "Result"}</h2>
       <p>{es ? "Minijuego de «Lluvia de Comida» jugable con acelerómetro y ranking online persistente en la nube." : "A playable «Food Rain» minigame with accelerometer controls and a persistent cloud ranking."}</p>
       <div><span className="tag">Unity</span><span className="tag">Firebase</span><span className="tag">C#</span></div>
       <p style={{ marginTop: "2rem" }}><a className="btn" href="https://mangostudiourjc.itch.io/mioupet" target="_blank" rel="noreferrer">{t.download} ↗</a></p>
