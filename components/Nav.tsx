@@ -37,10 +37,10 @@ export default function Nav({ lang }: { lang: Lang }) {
           canvas.width = innerWidth; canvas.height = innerHeight; document.body.appendChild(canvas);
           const ctx = canvas.getContext("2d")!;
           const colors = ["#ff5a78", "#ffb86b", "#ff2e63", "#ffffff", "#c77dff"];
-          const rect = (e.currentTarget as HTMLElement).querySelector("img")!.getBoundingClientRect(); const ox = rect.left + rect.width / 2, oy = rect.top + rect.height / 2; const parts = Array.from({ length: 420 }, () => { const a = Math.random() * Math.PI * 2, sp = 4 + Math.random() * 17; return { x: ox, y: oy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3, r: 1.5 + Math.random() * 3.5, c: colors[Math.floor(Math.random() * colors.length)] }; });
+          const rect = (e.currentTarget as HTMLElement).querySelector("img")!.getBoundingClientRect(); const ox = rect.left + rect.width / 2, oy = rect.top + rect.height / 2; const parts = Array.from({ length: 650 }, () => { const a = Math.random() * Math.PI * 2, sp = 5 + Math.random() * (innerWidth / 22); return { x: ox, y: oy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3, r: 1.5 + Math.random() * 3.5, c: colors[Math.floor(Math.random() * colors.length)] }; });
           const start = performance.now();
           const tick = (now: number) => { const el = (now - start) / 1000; ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for (const q of parts) { q.vy += .3; q.x += q.vx; q.y += q.vy; q.vx *= .985;
+            for (const q of parts) { q.vy += .18; q.x += q.vx; q.y += q.vy; q.vx *= .995;
               ctx.globalAlpha = Math.max(0, 1 - el / 2.2); ctx.fillStyle = q.c; ctx.shadowColor = q.c; ctx.shadowBlur = 12;
               ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, Math.PI * 2); ctx.fill(); }
             if (el < 2.3) requestAnimationFrame(tick); else canvas.remove(); };
