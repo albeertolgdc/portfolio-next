@@ -30,7 +30,7 @@ export default function Nav({ lang }: { lang: Lang }) {
     <nav>
       <div className="progress" style={{ transform: `scaleX(${progress})` }} />
       <div className="container">
-        <Link className="brand" href={`/${lang}`}>BERTYY <span>WORKS</span></Link>
+        <Link className="brand" href={`/${lang}`}><img src="/assets/logo.png" alt="" width={34} height={34} style={{ verticalAlign: "middle", marginRight: 8, borderRadius: 6 }} />BERTYY <span>WORKS</span></Link>
         <div className={`navlinks${open ? " open" : ""}`}>
           {links.map(([id, label]) => (
             <a key={id} className={`navlink${active === id ? " active" : ""}`} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>
