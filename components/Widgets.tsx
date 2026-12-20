@@ -24,13 +24,13 @@ const slides = [
 export function PokemonCarousel({ lang }: { lang: string }) {
   const [i, setI] = useState(0);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
-  const restart = () => {
+  const restart = (pause = 0) => {
     if (timer.current) clearInterval(timer.current);
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-      timer.current = setInterval(() => setI((v) => (v + 1) % slides.length), 2600);
+      timer.current = setInterval(() => setI((v) => (v + 1) % slides.length), 2600 + pause);
   };
   useEffect(() => { restart(); return () => { if (timer.current) clearInterval(timer.current); }; }, []);
-  const go = (d: number) => { setI((v) => (v + d + slides.length) % slides.length); restart(); };
+  const go = (d: number) => { setI((v) => (v + d + slides.length) % slides.length); restart(6000); };
   const [file, alt, label] = slides[i];
   return (
     <figure className="carousel" data-reveal>
@@ -38,7 +38,7 @@ export function PokemonCarousel({ lang }: { lang: string }) {
       <span className="carousel-label">{label}</span>
       <button className="carousel-btn prev" aria-label={lang === "es" ? "Anterior" : "Previous"} onClick={() => go(-1)}>‹</button>
       <button className="carousel-btn next" aria-label={lang === "es" ? "Siguiente" : "Next"} onClick={() => go(1)}>›</button>
-      <div className="dots">{slides.map((s, j) => <button key={s[0]} aria-label={`${j + 1}`} className={j === i ? "dot on" : "dot"} onClick={() => { setI(j); restart(); }} />)}</div>
+      <div className="dots">{slides.map((s, j) => <button key={s[0]} aria-label={`${j + 1}`} className={j === i ? "dot on" : "dot"} onClick={() => { setI(j); restart(6000); }} />)}</div>
       <figcaption>{lang === "es" ? "Estudios de estilo: del concepto al pixel art" : "Style studies: from concept to pixel art"}</figcaption>
     </figure>
   );
