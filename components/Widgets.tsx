@@ -31,11 +31,14 @@ export function PokemonCarousel({ lang }: { lang: string }) {
   };
   useEffect(() => { restart(); return () => { if (timer.current) clearInterval(timer.current); }; }, []);
   const go = (d: number) => { setI((v) => (v + d + slides.length) % slides.length); restart(6000); };
-  const [file, alt, label] = slides[i];
+  
   return (
     <figure className="carousel" data-reveal>
-      <img key={file} src={`https://albeertolgdc.github.io/assets/2D/${file}`} alt={alt} />
-      <span className="carousel-label">{label}</span>
+      <div className="carousel-stage">
+        {slides.map(([f, a], j) => (
+          <img key={f} src={`https://albeertolgdc.github.io/assets/2D/${f}`} alt={j === i ? a : ""} aria-hidden={j !== i} className={j === i ? "slide on" : "slide"} />
+        ))}
+      </div>
       <button className="carousel-btn prev" aria-label={lang === "es" ? "Anterior" : "Previous"} onClick={() => go(-1)}>‹</button>
       <button className="carousel-btn next" aria-label={lang === "es" ? "Siguiente" : "Next"} onClick={() => go(1)}>›</button>
       <div className="dots">{slides.map((s, j) => <button key={s[0]} aria-label={`${j + 1}`} className={j === i ? "dot on" : "dot"} onClick={() => { setI(j); restart(6000); }} />)}</div>

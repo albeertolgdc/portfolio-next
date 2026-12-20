@@ -72,3 +72,7 @@ nav a.navlink.active { color:#fff; border-bottom:2px solid #ff5a78; }
 .backtop { position:fixed; right:18px; bottom:18px; z-index:20; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:rgba(10,10,10,.85); color:#fff; font-size:1.2rem; cursor:pointer; }
 .backtop:hover { background:#ff5a78; }
 :focus-visible { outline:2px solid #ff5a78; outline-offset:2px; }
+
+.carousel-stage { position:relative; aspect-ratio:1/1; }
+.carousel-stage .slide { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; transition:opacity .65s ease; animation:none; }
+.carousel-stage .slide.on { opacity:1; }
