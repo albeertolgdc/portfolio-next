@@ -25,6 +25,8 @@ export default function Home({ lang }: { lang: Lang }) {
         <h2>{t.aboutTitle}<br /><span style={{ color: "#888" }}>{t.aboutRole}</span></h2>
         <p>{t.aboutBody}</p>
         <p>Madrid, ES · {lang === "es" ? "Esp / Eng" : "Spanish / English"} · URJC</p>
+        <p><a className="btn" style={{ borderRadius: 999 }} href="https://www.artstation.com/albeertolgc" target="_blank" rel="noreferrer">ArtStation Portfolio ↗</a></p>
+        <p><a href="https://albeertolgdc.github.io/assets/docs/CV_Alberto_Lopez.pdf" target="_blank" rel="noreferrer" style={{ borderBottom: "1px solid #666", textDecoration: "none", paddingBottom: 4 }}>{lang === "es" ? "Descargar CV Completo" : "Download full CV"} →</a></p>
         <a className="btn solid" href="mailto:alberto.lopezgdc@gmail.com">{t.contact}</a>
       </div></div></section>
       <section id="projects" data-reveal><div className="container">
