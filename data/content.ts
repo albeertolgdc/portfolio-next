@@ -9,7 +9,7 @@ export const content = {
     aboutTitle: "Hola, soy Alberto.",
     aboutRole: "Technical UI Artist & Developer.",
     aboutBody:
-      "Me sitúo en la intersección entre el Arte y la Ingeniería. No solo diseño interfaces bonitas, sino que construyo la lógica que las hace funcionar. Obsesionado con la optimización y la búsqueda de nuevos flujos de trabajo que lleven mi arte 2D y 3D al siguiente nivel. Actualmente cursando 4º de Desarrollo de Videojuegos (URJC) y buscando prácticas para aportar valor inmediato.",
+      "Me sitúo en la intersección entre el Arte y la Ingeniería. No solo diseño interfaces bonitas, sino que construyo la lógica que las hace funcionar. Obsesionado con la optimización y la búsqueda de nuevos flujos de trabajo que lleven mi arte 2D y 3D al siguiente nivel. Actualmente en el último tramo del grado de Desarrollo de Videojuegos (URJC) y buscando prácticas para aportar valor inmediato.",
     contact: "Contactar para prácticas",
     projectsTitle: "UI & Desarrollo de juegos",
     caseStudy: "Ver caso de estudio",
@@ -47,7 +47,7 @@ export const content = {
     aboutTitle: "Hi, I'm Alberto.",
     aboutRole: "Technical UI Artist & Developer.",
     aboutBody:
-      "I sit at the intersection of Art and Engineering. I don't just design pretty interfaces, I build the logic that makes them work. Obsessed with optimization and with finding new workflows that take my 2D and 3D art to the next level. Currently in my 4th year of Video Game Development (URJC) and looking for an internship where I can add value from day one.",
+      "I sit at the intersection of Art and Engineering. I don't just design pretty interfaces, I build the logic that makes them work. Obsessed with optimization and with finding new workflows that take my 2D and 3D art to the next level. Currently in the final stage of my Video Game Development degree (URJC) and looking for an internship where I can add value from day one.",
     contact: "Contact me for internships",
     projectsTitle: "UI & Game Development",
     caseStudy: "View case study",

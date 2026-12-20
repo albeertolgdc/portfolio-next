@@ -69,14 +69,13 @@ export default function Home({ lang }: { lang: Lang }) {
       <section id="concept" data-reveal data-num="04"><div className="container">
         <h2 style={{ fontSize: "2.6rem" }}>{t.conceptTitle}</h2>
         <Gallery lang={lang} />
-        <div className="strip" aria-label="Art strip">{["Bonnie/conejito.jpg","Catpuccino/GabrielGDD.png","mew-hd.jpg","pip-hd.jpg","mimi-hd.jpg","chicoherido.jpg"].map((f)=>(<img key={f} src={`/assets/2D/${f}`} alt="" loading="lazy" />))}</div>
       </div></section>
       <section id="journey" data-reveal><div className="container">
         <h2>{lang === "es" ? "Mi trayectoria" : "My journey"}</h2>
         <ol className="timeline">
           <li><strong>2022</strong><span>{lang === "es" ? "Empiezo el grado de Diseño y Desarrollo de Videojuegos en la URJC" : "Start my Video Game Design and Development degree at URJC"}</span></li>
           <li><strong>2025</strong><span>{lang === "es" ? "Catpuccino y MiouPet con Mango Studio: UI, personajes, gameplay y backend" : "Catpuccino and MiouPet with Mango Studio: UI, characters, gameplay and backend"}</span></li>
-          <li><strong>2026</strong><span>{lang === "es" ? "Cuarto curso y búsqueda de prácticas como Technical UI Artist" : "Fourth year, seeking an internship as a Technical UI Artist"}</span></li>
+          <li><strong>2026</strong><span>{lang === "es" ? "Último tramo del grado y búsqueda de prácticas como Technical UI Artist" : "Final stage of my degree, seeking an internship as a Technical UI Artist"}</span></li>
         </ol>
       </div></section>
       <section id="skills" data-reveal data-num="05"><div className="container">
