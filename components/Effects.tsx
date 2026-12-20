@@ -1,0 +1,63 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+
+export function HeroCanvas() {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = ref.current; if (!canvas) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = canvas.getContext("2d"); if (!ctx) return;
+    let raf = 0; let w = 0; let h = 0;
+    const mouse = { x: -9999, y: -9999 };
+    const pts = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), vx: (Math.random() - .5) * .0006, vy: (Math.random() - .5) * .0006 }));
+    const resize = () => { w = canvas.width = canvas.offsetWidth; h = canvas.height = canvas.offsetHeight; };
+    resize(); window.addEventListener("resize", resize);
+    const move = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; };
+    window.addEventListener("pointermove", move);
+    const tick = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of pts) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > 1) p.vx *= -1;
+        if (p.y < 0 || p.y > 1) p.vy *= -1;
+      }
+      for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+        const a = pts[i], b = pts[j];
+        const dx = (a.x - b.x) * w, dy = (a.y - b.y) * h, d = Math.hypot(dx, dy);
+        if (d < 130) { ctx.strokeStyle = `rgba(255,255,255,${(1 - d / 130) * .22})`; ctx.beginPath(); ctx.moveTo(a.x * w, a.y * h); ctx.lineTo(b.x * w, b.y * h); ctx.stroke(); }
+      }
+      for (const p of pts) {
+        const x = p.x * w, y = p.y * h, dm = Math.hypot(x - mouse.x, y - mouse.y);
+        ctx.fillStyle = dm < 140 ? "rgba(255,90,120,.95)" : "rgba(255,255,255,.55)";
+        ctx.beginPath(); ctx.arc(x, y, dm < 140 ? 2.6 : 1.6, 0, Math.PI * 2); ctx.fill();
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    tick();
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); window.removeEventListener("pointermove", move); };
+  }, []);
+  return <canvas ref={ref} className="hero-canvas" aria-hidden="true" />;
+}
+
+export function Reveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll("[data-reveal]");
+    const obs = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); obs.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    els.forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
+  }, []);
+  return null;
+}
+
+export function BackToTop({ lang }: { lang: string }) {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const on = () => setShow(window.scrollY > 900);
+    window.addEventListener("scroll", on, { passive: true }); on();
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  if (!show) return null;
+  return <button className="backtop" aria-label={lang === "es" ? "Volver arriba" : "Back to top"} onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>↑</button>;
+}
