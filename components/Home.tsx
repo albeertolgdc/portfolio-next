@@ -28,7 +28,7 @@ export default function Home({ lang }: { lang: Lang }) {
         <p>{t.aboutBody}</p>
         <p>Madrid, ES · {lang === "es" ? "Esp / Eng" : "Spanish / English"} · URJC</p>
         <p><a className="btn" style={{ borderRadius: 999 }} href="https://www.artstation.com/albeertolgc" target="_blank" rel="noreferrer">ArtStation Portfolio ↗</a></p>
-        <p><a href={lang === "es" ? "/assets/docs/CV_Alberto_Lopez.pdf" : "/assets/docs/CV_Alberto_Lopez_EN.pdf"} target={lang === "es" ? "_blank" : undefined} rel={lang === "es" ? "noreferrer" : undefined} style={{ borderBottom: "1px solid #666", textDecoration: "none", paddingBottom: 4 }}>{lang === "es" ? "Descargar CV completo" : "Download full CV"} →</a></p>
+        <p><a href={lang === "es" ? "/assets/docs/CV%20en%20espa%C3%B1ol.pdf" : "/assets/docs/CV%20in%20English.pdf"} target={lang === "es" ? "_blank" : undefined} rel={lang === "es" ? "noreferrer" : undefined} style={{ borderBottom: "1px solid #666", textDecoration: "none", paddingBottom: 4 }}>{lang === "es" ? "Descargar CV completo" : "Download full CV"} →</a></p>
         <a className="btn solid" href="mailto:alberto.lopezgdc@gmail.com">{t.contact}</a>
       </div></div></section>
       <section id="projects" data-reveal><div className="container">
