@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { content, type Lang } from "@/data/content";
 import Nav from "@/components/Nav";
-import { HeroCanvas, Reveal, BackToTop, Wow } from "@/components/Effects";
+import { HeroCanvas, Reveal, BackToTop, Wow, Preloader, Cursor } from "@/components/Effects";
 import { ModelViewer } from "@/components/Widgets";
 import Gallery from "@/components/Gallery";
 import ContactForm from "@/components/ContactForm";
@@ -13,14 +13,14 @@ export default function Home({ lang }: { lang: Lang }) {
   return (
     <>
       <Nav lang={lang} />
-      <Reveal /><Wow />
+      <Preloader /><Cursor /><Reveal /><Wow />
       <header className="hero"><HeroCanvas />
         <div className="reveal">
           <h1>DIGITAL<br />ALCHEMY</h1>
           <p className="kicker">{t.heroKicker}</p>
           <a className="btn" href="#projects">{t.heroCta}</a>
         </div>
-      </header>
+      <div className="hero-art" aria-hidden="true"><img src="/assets/2D/Bonnie/conejito.jpg" alt="" /><img src="/assets/2D/Catpuccino/GabrielGDD.png" alt="" /><img src="/assets/2D/mew-hd.jpg" alt="" /><img src="/assets/2D/chicoherido.jpg" alt="" /></div></header>
       <section id="about" data-reveal data-num="01"><div className="container"><div className="about">
         <p className="kicker">{t.aboutKicker}</p>
         <img src="/assets/Foto150x150.png" alt="Alberto López" width={150} height={150} />
@@ -81,7 +81,7 @@ export default function Home({ lang }: { lang: Lang }) {
       <footer><div className="container">
         <p><a href="https://github.com/albeertolgdc" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.artstation.com/albeertolgc" target="_blank" rel="noreferrer">ArtStation</a> · <a href="mailto:alberto.lopezgdc@gmail.com">Email</a></p>
         <p>{t.footer}</p>
-      </div></footer>
+      </div><div className="big-footer" aria-hidden="true">BERTYY WORKS</div></footer>
       <BackToTop lang={lang} />
     </>
   );

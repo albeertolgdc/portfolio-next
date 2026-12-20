@@ -79,3 +79,21 @@ export function Wow() {
   }, []);
   return null;
 }
+
+export function Preloader() {
+  const [gone, setGone] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setGone(true), 1100); return () => clearTimeout(t); }, []);
+  if (gone) return null;
+  return <div className="preloader" aria-hidden="true"><img src="/assets/logo.png" alt="" width={92} height={92} /><span>BERTYY WORKS</span></div>;
+}
+
+export function Cursor() {
+  useEffect(() => {
+    if (!window.matchMedia("(pointer:fine)").matches) return;
+    const ring = document.createElement("div"); ring.className = "cursor-ring"; document.body.appendChild(ring);
+    const move = (e: PointerEvent) => { ring.style.transform = `translate(${e.clientX}px,${e.clientY}px) translate(-50%,-50%) scale(${(e.target as HTMLElement).closest("a,button") ? 1.9 : 1})`; };
+    window.addEventListener("pointermove", move);
+    return () => { ring.remove(); window.removeEventListener("pointermove", move); };
+  }, []);
+  return null;
+}
