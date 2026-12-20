@@ -76,3 +76,12 @@ nav a.navlink.active { color:#fff; border-bottom:2px solid #ff5a78; }
 .carousel-stage { position:relative; aspect-ratio:1/1; }
 .carousel-stage .slide { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; transition:opacity .65s ease; animation:none; }
 .carousel-stage .slide.on { opacity:1; }
+.thumb { background:none; border:none; padding:0; cursor:zoom-in; width:100%; }
+.lightbox { position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.94); display:flex; align-items:center; justify-content:center; flex-direction:column; }
+.lightbox img { max-width:92vw; max-height:82vh; border-radius:8px; }
+.lightbox p { color:#ccc; }
+.lightbox-close { position:absolute; top:16px; right:22px; background:none; border:none; color:#fff; font-size:2.2rem; cursor:pointer; }
+.contact-form { display:grid; gap:1rem; text-align:left; margin-top:1.5rem; }
+.contact-form label { display:grid; gap:.4rem; color:var(--muted); }
+.contact-form input, .contact-form textarea { background:#111; border:1px solid var(--line); border-radius:8px; color:#fff; padding:.7rem .9rem; font:inherit; }
+.contact-form button { justify-self:center; cursor:pointer; }

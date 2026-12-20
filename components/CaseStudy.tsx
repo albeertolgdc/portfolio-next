@@ -29,3 +29,25 @@ export default function CaseStudy({ lang }: { lang: Lang }) {
     </main>
   );
 }
+
+export function MiouPetCase({ lang }: { lang: Lang }) {
+  const t = content[lang];
+  const es = lang === "es";
+  return (
+    <main className="case">
+      <p><Link href={`/${lang}`}>{es ? "← Volver al portfolio" : "← Back to portfolio"}</Link></p>
+      <p className="kicker">Gameplay Programmer · Backend Dev · Mango Studio</p>
+      <h1 style={{ fontSize: "3.2rem", margin: "0 0 1rem" }}>MiouPet</h1>
+      <img className="hero-img" src="https://albeertolgdc.github.io/assets/MiouPet.gif" alt="MiouPet gameplay" />
+      <p>{t.mioupet.desc}</p>
+      <h2>{es ? "El reto" : "The challenge"}</h2>
+      <p>{es ? "Crear una mascota virtual para Android con un minijuego físico controlado por inclinación y una clasificación mundial en tiempo real." : "Build an Android virtual pet with a tilt-controlled physics minigame and a real-time global leaderboard."}</p>
+      <h2>{es ? "Aportaciones" : "Contributions"}</h2>
+      <ul>{t.mioupet.contributions.map((c) => <li key={c}>{c}</li>)}</ul>
+      <h2>{es ? "Resultado" : "Result"}</h2>
+      <p>{es ? "Minijuego de «Lluvia de Comida» jugable con acelerómetro y ranking online persistente en la nube." : "A playable «Food Rain» minigame with accelerometer controls and a persistent cloud ranking."}</p>
+      <div><span className="tag">Unity</span><span className="tag">Firebase</span><span className="tag">C#</span></div>
+      <p style={{ marginTop: "2rem" }}><a className="btn" href="https://mangostudiourjc.itch.io/mioupet" target="_blank" rel="noreferrer">{t.download} ↗</a></p>
+    </main>
+  );
+}

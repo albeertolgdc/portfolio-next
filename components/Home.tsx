@@ -2,7 +2,9 @@ import Link from "next/link";
 import { content, type Lang } from "@/data/content";
 import Nav from "@/components/Nav";
 import { HeroCanvas, Reveal, BackToTop } from "@/components/Effects";
-import { ModelViewer, PokemonCarousel } from "@/components/Widgets";
+import { ModelViewer } from "@/components/Widgets";
+import Gallery from "@/components/Gallery";
+import ContactForm from "@/components/ContactForm";
 
 export default function Home({ lang }: { lang: Lang }) {
   const t = content[lang];
@@ -49,6 +51,7 @@ export default function Home({ lang }: { lang: Lang }) {
             <p>{t.mioupet.desc}</p>
             <ul>{t.mioupet.contributions.map((c) => <li key={c}>{c}</li>)}</ul>
             <div><span className="tag">Unity</span><span className="tag">Firebase</span><span className="tag">C#</span></div>
+            <p><Link className="btn" href={lang === "es" ? "/es/proyectos/mioupet" : "/en/projects/mioupet"}>{t.caseStudy}</Link></p>
             <p><a href="https://mangostudiourjc.itch.io/mioupet" target="_blank" rel="noreferrer">{t.download} ↗</a></p>
           </article>
         </div>
@@ -62,14 +65,9 @@ export default function Home({ lang }: { lang: Lang }) {
       </div></section>
       <section id="concept" data-reveal><div className="container">
         <h2 style={{ fontSize: "2.6rem" }}>{t.conceptTitle}</h2>
-        <div className="gallery">
-          <figure><img src="https://albeertolgdc.github.io/assets/2D/Bonnie/conejito.jpg" alt="Bonnie character sheet" /><figcaption>Bonnie — Character Sheet</figcaption></figure>
-          <figure><img src="https://albeertolgdc.github.io/assets/2D/Catpuccino/GabrielGDD.png" alt="Gabriel character design and expressions" /><figcaption>Gabriel — Catpuccino</figcaption></figure>
-          <PokemonCarousel lang={lang} />
-          <figure><img src="https://albeertolgdc.github.io/assets/2D/ForgottenMemories/room%20beauty.jpg" alt="Gracie's bedroom environment design" /><figcaption>Gracie&apos;s Bedroom — Environment Design</figcaption></figure>
-          <figure><img src="https://albeertolgdc.github.io/assets/2D/chicoherido.jpg" alt="Dramatic lighting study" /><figcaption>Dramatic Lighting Study</figcaption></figure>
-        </div>
+        <Gallery lang={lang} />
       </div></section>
+      <ContactForm lang={lang} />
       <footer><div className="container">
         <p><a href="https://github.com/albeertolgdc" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.artstation.com/albeertolgc" target="_blank" rel="noreferrer">ArtStation</a> · <a href="mailto:alberto.lopezgdc@gmail.com">Email</a></p>
         <p>{t.footer}</p>
