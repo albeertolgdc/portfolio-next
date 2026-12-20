@@ -23,19 +23,19 @@ export default function Home({ lang }: { lang: Lang }) {
       </header>
       <section id="about" data-reveal><div className="container"><div className="about">
         <p className="kicker">{t.aboutKicker}</p>
-        <img src="https://albeertolgdc.github.io/assets/Foto150x150.png" alt="Alberto López" width={150} height={150} />
+        <img src="/assets/Foto150x150.png" alt="Alberto López" width={150} height={150} />
         <h2>{t.aboutTitle}<br /><span style={{ color: "#888" }}>{t.aboutRole}</span></h2>
         <p>{t.aboutBody}</p>
         <p>Madrid, ES · {lang === "es" ? "Esp / Eng" : "Spanish / English"} · URJC</p>
         <p><a className="btn" style={{ borderRadius: 999 }} href="https://www.artstation.com/albeertolgc" target="_blank" rel="noreferrer">ArtStation Portfolio ↗</a></p>
-        <p><a href={lang === "es" ? "https://albeertolgdc.github.io/assets/docs/CV_Alberto_Lopez.pdf" : "https://albeertolgdc.github.io/assets/docs/CV_Alberto_Lopez_EN.pdf"} target="_blank" rel="noreferrer" style={{ borderBottom: "1px solid #666", textDecoration: "none", paddingBottom: 4 }}>{lang === "es" ? "Descargar CV Completo" : "Download full CV"} →</a></p>
+        <p><a href={lang === "es" ? "/assets/docs/CV_Alberto_Lopez.pdf" : "/en/cv"} target={lang === "es" ? "_blank" : undefined} rel={lang === "es" ? "noreferrer" : undefined} style={{ borderBottom: "1px solid #666", textDecoration: "none", paddingBottom: 4 }}>{lang === "es" ? "Descargar CV Completo" : "View full CV"} →</a></p>
         <a className="btn solid" href="mailto:alberto.lopezgdc@gmail.com">{t.contact}</a>
       </div></div></section>
       <section id="projects" data-reveal><div className="container">
         <h2 style={{ fontSize: "2.6rem" }}>{t.projectsTitle}</h2>
         <div className="grid">
           <article className="card" data-reveal>
-            <img src="https://albeertolgdc.github.io/assets/UI.gif" alt="Catpuccino UI flow" />
+            <img src="/assets/UI.gif" alt="Catpuccino UI flow" />
             <h3>Catpuccino</h3>
             <span className="badge">Lead UI Artist</span><span className="badge" style={{ background: "#d63384", color: "#fff" }}>Character Design</span>
             <p>{t.catpuccino.desc}</p><p>{t.catpuccino.challenge}</p><p>{t.catpuccino.result}</p>
@@ -45,7 +45,7 @@ export default function Home({ lang }: { lang: Lang }) {
             <p><a href="https://mangostudiourjc.itch.io/catpuccino" target="_blank" rel="noreferrer">{t.play} ↗</a></p>
           </article>
           <article className="card" data-reveal>
-            <img src="https://albeertolgdc.github.io/assets/MiouPet.gif" alt="MiouPet gameplay" />
+            <img src="/assets/MiouPet.gif" alt="MiouPet gameplay" />
             <h3>MiouPet</h3>
             <span className="badge" style={{ background: "#6c757d", color: "#fff" }}>Gameplay Programmer</span><span className="badge" style={{ background: "#dc3545", color: "#fff" }}>Backend Dev</span>
             <p>{t.mioupet.desc}</p>
@@ -59,8 +59,8 @@ export default function Home({ lang }: { lang: Lang }) {
       <section id="lab" data-reveal><div className="container">
         <h2 style={{ fontSize: "2.6rem" }}>{t.labTitle}</h2><p style={{ color: "var(--muted)" }}>{t.labBody}</p>
         <div className="grid">
-          <article className="card" data-reveal><ModelViewer src="https://albeertolgdc.github.io/assets/models/TerrenoTexture.glb" alt="Crystal Terrain 3D model" /><h3>Crystal Terrain</h3><div><span className="tag">Blender</span><span className="tag">Substance Painter</span></div></article>
-          <article className="card" data-reveal><ModelViewer src="https://albeertolgdc.github.io/assets/models/PincelFin.glb" alt="Brush Prop 3D model" /><h3>Brush Prop</h3><div><span className="tag">Blender</span><span className="tag">Substance Painter</span></div></article>
+          <article className="card" data-reveal><ModelViewer src="/assets/models/TerrenoTexture.glb" alt="Crystal Terrain 3D model" /><h3>Crystal Terrain</h3><div><span className="tag">Blender</span><span className="tag">Substance Painter</span></div></article>
+          <article className="card" data-reveal><ModelViewer src="/assets/models/PincelFin.glb" alt="Brush Prop 3D model" /><h3>Brush Prop</h3><div><span className="tag">Blender</span><span className="tag">Substance Painter</span></div></article>
         </div>
       </div></section>
       <section id="concept" data-reveal><div className="container">

@@ -36,7 +36,7 @@ export function PokemonCarousel({ lang }: { lang: string }) {
     <figure className="carousel" data-reveal>
       <div className="carousel-stage">
         {slides.map(([f, a], j) => (
-          <img key={f} src={`https://albeertolgdc.github.io/assets/2D/${f}`} alt={j === i ? a : ""} aria-hidden={j !== i} className={j === i ? "slide on" : "slide"} />
+          <img key={f} src={`/assets/2D/${f}`} alt={j === i ? a : ""} aria-hidden={j !== i} className={j === i ? "slide on" : "slide"} />
         ))}
       </div>
       <button className="carousel-btn prev" aria-label={lang === "es" ? "Anterior" : "Previous"} onClick={() => go(-1)}>‹</button>

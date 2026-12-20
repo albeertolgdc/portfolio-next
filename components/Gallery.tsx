@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { PokemonCarousel } from "@/components/Widgets";
 
-const base = "https://albeertolgdc.github.io/assets/2D/";
+const base = "/assets/2D/";
 const items = [
   { src: `${base}Bonnie/conejito.jpg`, alt: "Bonnie character sheet", caption: "Bonnie — Character Sheet" },
   { src: `${base}Catpuccino/GabrielGDD.png`, alt: "Gabriel character design and expressions", caption: "Gabriel — Catpuccino" },
