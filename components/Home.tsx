@@ -26,7 +26,7 @@ export default function Home({ lang }: { lang: Lang }) {
       <section id="about" data-reveal data-num="01"><div className="container"><div className="about">
         <p className="kicker">{t.aboutKicker}</p>
         <img src="/assets/Foto150x150.png" alt="Alberto López" width={150} height={150} />
-        <h2>{t.aboutTitle}<br /><span style={{ color: "#888" }}>{t.aboutRole}</span></h2>
+        <h2>{t.aboutTitle}{" "}<br /><span style={{ color: "#888" }}>{t.aboutRole}</span></h2>
         <p>{t.aboutBody}</p>
         <p>Madrid, ES · {lang === "es" ? "Esp / Eng" : "Spanish / English"} · URJC</p>
         <p><span className="available"><span className="dot-live" />{lang === "es" ? "Disponible para prácticas" : "Available for internships"}</span></p>

@@ -137,6 +137,16 @@ export function UiDemo({ lang }: { lang: Lang }) {
 export function ProcessVisuals({ lang }: { lang: Lang }) {
   const es = lang === "es";
   const [pos, setPos] = useState(50);
+  const baRef = useRef<HTMLDivElement>(null);
+  const dragging = useRef(false);
+
+  const updateFromPointer = (clientX: number) => {
+    const el = baRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    if (r.width === 0) return;
+    setPos(Math.min(100, Math.max(0, Math.round(((clientX - r.left) / r.width) * 100))));
+  };
 
   const flow: { es: string; en: string }[] = [
     { es: "Menú principal", en: "Main menu" },
@@ -162,26 +172,70 @@ export function ProcessVisuals({ lang }: { lang: Lang }) {
     <>
       <h3>{es ? "Del wireframe a la pantalla final" : "From wireframe to final screen"}</h3>
       <p>{es ? "Mueve el deslizador para comparar la estructura (wireframe recreado) con la interfaz final de Catpuccino." : "Move the slider to compare the structure (recreated wireframe) with Catpuccino's final interface."}</p>
-      <div className="ba">
-        <img className="ba-after" src="/assets/UI.gif" alt={es ? "Interfaz final de Catpuccino" : "Catpuccino final interface"} />
+      <div
+        className="ba"
+        ref={baRef}
+        onPointerDown={(e) => { dragging.current = true; e.currentTarget.setPointerCapture(e.pointerId); updateFromPointer(e.clientX); }}
+        onPointerMove={(e) => { if (dragging.current) updateFromPointer(e.clientX); }}
+        onPointerUp={() => { dragging.current = false; }}
+        onPointerCancel={() => { dragging.current = false; }}
+      >
+        <img className="ba-after" src="/assets/UI.gif" alt={es ? "Interfaz final de Catpuccino" : "Catpuccino final interface"} draggable={false} />
         <div className="ba-before" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} aria-hidden="true">
           <svg viewBox="0 0 640 400" preserveAspectRatio="none">
             <rect x="0" y="0" width="640" height="400" fill="#f4f4f4" />
-            <rect x="24" y="20" width="592" height="52" fill="none" stroke="#888" strokeWidth="3" />
-            <rect x="40" y="36" width="180" height="20" fill="#bbb" />
-            <rect x="470" y="32" width="120" height="28" rx="14" fill="none" stroke="#888" strokeWidth="3" />
-            <rect x="24" y="92" width="380" height="284" fill="none" stroke="#888" strokeWidth="3" />
-            <line x1="24" y1="92" x2="404" y2="376" stroke="#ccc" strokeWidth="3" />
-            <line x1="404" y1="92" x2="24" y2="376" stroke="#ccc" strokeWidth="3" />
-            <rect x="424" y="92" width="192" height="80" rx="16" fill="none" stroke="#888" strokeWidth="3" />
-            <rect x="424" y="188" width="192" height="80" rx="16" fill="none" stroke="#888" strokeWidth="3" />
-            <rect x="424" y="284" width="192" height="92" rx="16" fill="#ddd" stroke="#888" strokeWidth="3" />
-            <rect x="464" y="318" width="112" height="22" fill="#aaa" />
+            {/* HUD superior: logo, título y monedas */}
+            <rect x="0" y="0" width="640" height="64" fill="#e8e8e8" stroke="#888" strokeWidth="3" />
+            <circle cx="42" cy="32" r="17" fill="none" stroke="#888" strokeWidth="3" />
+            <rect x="72" y="22" width="170" height="20" fill="#bbb" />
+            <rect x="72" y="46" width="110" height="9" fill="#ccc" />
+            <rect x="330" y="18" width="120" height="28" rx="14" fill="#fff" stroke="#888" strokeWidth="3" />
+            <circle cx="352" cy="32" r="9" fill="#ddd" stroke="#888" strokeWidth="2" />
+            <rect x="370" y="26" width="62" height="12" fill="#bbb" />
+            <rect x="470" y="18" width="64" height="28" rx="14" fill="#fff" stroke="#888" strokeWidth="3" />
+            <circle cx="502" cy="32" r="9" fill="none" stroke="#888" strokeWidth="3" />
+            <rect x="552" y="18" width="64" height="28" rx="14" fill="#fff" stroke="#888" strokeWidth="3" />
+            <rect x="572" y="27" width="24" height="10" fill="#bbb" />
+            {/* Zona central: cafetería con barra, mesas y personaje */}
+            <rect x="24" y="84" width="392" height="232" fill="none" stroke="#888" strokeWidth="3" />
+            <rect x="44" y="104" width="352" height="34" fill="#ddd" stroke="#aaa" strokeWidth="2" />
+            <rect x="60" y="116" width="120" height="10" fill="#aaa" />
+            <circle cx="120" cy="205" r="34" fill="none" stroke="#aaa" strokeWidth="3" />
+            <circle cx="120" cy="205" r="12" fill="#ccc" />
+            <circle cx="250" cy="205" r="34" fill="none" stroke="#aaa" strokeWidth="3" />
+            <circle cx="250" cy="205" r="12" fill="#ccc" />
+            <circle cx="355" cy="200" r="26" fill="#ddd" stroke="#888" strokeWidth="3" />
+            <path d="M340 182 l-8 -16 M370 182 l8 -16" stroke="#888" strokeWidth="3" fill="none" />
+            <circle cx="346" cy="198" r="3.5" fill="#888" />
+            <circle cx="364" cy="198" r="3.5" fill="#888" />
+            <rect x="330" y="232" width="50" height="44" rx="10" fill="none" stroke="#888" strokeWidth="3" />
+            <rect x="44" y="278" width="200" height="12" fill="#ccc" />
+            <rect x="44" y="296" width="140" height="9" fill="#ddd" />
+            {/* Panel lateral: tienda y gachapón */}
+            <rect x="436" y="84" width="180" height="104" rx="16" fill="#fff" stroke="#888" strokeWidth="3" />
+            <circle cx="472" cy="120" r="16" fill="none" stroke="#888" strokeWidth="3" />
+            <rect x="498" y="110" width="92" height="14" fill="#bbb" />
+            <rect x="498" y="132" width="64" height="10" fill="#ccc" />
+            <rect x="456" y="152" width="140" height="22" rx="11" fill="#ddd" stroke="#888" strokeWidth="2" />
+            <rect x="436" y="204" width="180" height="112" rx="16" fill="#fff" stroke="#888" strokeWidth="3" />
+            <circle cx="526" cy="244" r="22" fill="none" stroke="#888" strokeWidth="3" />
+            <circle cx="518" cy="238" r="5" fill="#ccc" />
+            <rect x="466" y="280" width="120" height="24" rx="12" fill="#bbb" stroke="#888" strokeWidth="2" />
+            {/* Barra inferior de botones */}
+            <rect x="24" y="332" width="592" height="48" rx="14" fill="#e8e8e8" stroke="#888" strokeWidth="3" />
+            {[0, 1, 2, 3].map((i) => (
+              <g key={i}>
+                <rect x={44 + i * 148} y="342" width="128" height="28" rx="14" fill={i === 0 ? "#bbb" : "#fff"} stroke="#888" strokeWidth="2" />
+                <circle cx={70 + i * 148} cy="356" r="7" fill="none" stroke="#888" strokeWidth="2" />
+                <rect x={86 + i * 148} y="350" width="62" height="11" fill="#aaa" />
+              </g>
+            ))}
           </svg>
         </div>
-        <span className="ba-label ba-label-before">Wireframe</span>
-        <span className="ba-label ba-label-after">{es ? "Final" : "Final"}</span>
+        <span className="ba-label ba-label-before" style={{ opacity: pos <= 12 ? 0 : 1 }} aria-hidden={pos <= 12}>Wireframe</span>
+        <span className="ba-label ba-label-after" style={{ opacity: pos >= 88 ? 0 : 1 }} aria-hidden={pos >= 88}>{es ? "Final" : "Final"}</span>
         <div className="ba-line" style={{ left: `${pos}%` }} aria-hidden="true" />
+        <div className="ba-handle" style={{ left: `${pos}%` }} aria-hidden="true">◀ ▶</div>
         <input
           className="ba-range"
           type="range"
@@ -190,6 +244,7 @@ export function ProcessVisuals({ lang }: { lang: Lang }) {
           value={pos}
           onChange={(e) => setPos(Number(e.target.value))}
           aria-label={es ? "Comparar wireframe y pantalla final" : "Compare wireframe and final screen"}
+          aria-valuetext={es ? `${pos}% wireframe, ${100 - pos}% final` : `${pos}% wireframe, ${100 - pos}% final`}
         />
       </div>
 
@@ -231,6 +286,30 @@ export function AccessibilityPanel({ lang }: { lang: Lang }) {
   const es = lang === "es";
   const [contrast, setContrast] = useState(false);
   const [large, setLarge] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  /* Cambiar el tamaño de texto refluye toda la página: anclamos el panel
+     a su posición en pantalla para no perder el punto de lectura. */
+  const apply = (nextContrast: boolean, nextLarge: boolean) => {
+    const panel = panelRef.current;
+    const beforeTop = panel ? panel.getBoundingClientRect().top : null;
+    setContrast(nextContrast);
+    setLarge(nextLarge);
+    if (panel && beforeTop !== null) {
+      const restore = () => {
+        const delta = panel.getBoundingClientRect().top - beforeTop;
+        if (Math.abs(delta) > 1) {
+          const root = document.documentElement;
+          const prev = root.style.scrollBehavior;
+          root.style.scrollBehavior = "auto";
+          window.scrollBy(0, delta);
+          root.style.scrollBehavior = prev;
+        }
+      };
+      requestAnimationFrame(restore);
+      setTimeout(restore, 80);
+    }
+  };
 
   useEffect(() => {
     const root = document.documentElement;
@@ -252,22 +331,22 @@ export function AccessibilityPanel({ lang }: { lang: Lang }) {
   }, []);
 
   return (
-    <div className="a11y-panel">
+    <div className="a11y-panel" ref={panelRef}>
       <h3>{es ? "Accesibilidad, demostrada en esta página" : "Accessibility, demonstrated on this page"}</h3>
       <p>{es
         ? "No solo digo WCAG: pruébalo. Estos conmutadores cambian la página de verdad y puedes deshacerlos cuando quieras."
         : "I don't just say WCAG: try it. These switches change the page for real, and you can undo them anytime."}</p>
       <div className="a11y-switches">
-        <button className="a11y-switch" role="switch" aria-checked={contrast} onClick={() => setContrast(!contrast)}>
+        <button className="a11y-switch" role="switch" aria-checked={contrast} onClick={() => apply(!contrast, large)}>
           <span className={`a11y-track${contrast ? " on" : ""}`} aria-hidden="true"><span className="a11y-thumb" /></span>
           {es ? "Alto contraste" : "High contrast"}
         </button>
-        <button className="a11y-switch" role="switch" aria-checked={large} onClick={() => setLarge(!large)}>
+        <button className="a11y-switch" role="switch" aria-checked={large} onClick={() => apply(contrast, !large)}>
           <span className={`a11y-track${large ? " on" : ""}`} aria-hidden="true"><span className="a11y-thumb" /></span>
           {es ? "Texto grande" : "Large text"}
         </button>
         {(contrast || large) && (
-          <button className="btn" onClick={() => { setContrast(false); setLarge(false); }}>
+          <button className="btn" onClick={() => apply(false, false)}>
             {es ? "Restablecer" : "Reset"}
           </button>
         )}

@@ -226,3 +226,33 @@ html.a11y-contrast .card, html.a11y-contrast .a11y-panel { background:#0a0a0a; }
 html.a11y-contrast .tag { color:#e8e8e8; border-color:#888; }
 html.a11y-contrast section::before { display:none; }
 @media (prefers-reduced-motion: reduce){ .demo-capsule,.demo-prize,.demo-screen{animation:none} }
+
+/* --- Correcciones de verificación en vivo --- */
+/* Comparador: toda la superficie arrastrable, tirador visible */
+.ba { cursor:ew-resize; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+.ba img { pointer-events:none; }
+.ba-label { transition:opacity .2s ease; }
+.ba-handle { position:absolute; top:50%; transform:translate(-50%,-50%); width:52px; height:52px; border-radius:50%; background:#ff5a78; color:#fff; border:3px solid #fff; box-shadow:0 4px 18px rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; font-size:.72rem; letter-spacing:1px; pointer-events:none; z-index:2; }
+.ba-range { position:absolute; width:1px; height:1px; opacity:0; inset:auto auto 0 0; pointer-events:none; }
+.ba:focus-within .ba-handle { outline:3px solid #fff; outline-offset:2px; }
+/* Flujo de pantallas: en estrecho, columna con flechas hacia abajo */
+.flow-step { flex-wrap:nowrap; }
+@media (max-width:640px){
+  .flow { flex-direction:column; align-items:stretch; gap:.35rem; }
+  .flow-step { flex-direction:column; align-items:center; gap:.35rem; }
+  .flow-box { width:100%; text-align:center; }
+  .flow-arrow { transform:rotate(90deg); line-height:1; }
+  .flow-return { text-align:center; margin-top:.4rem; }
+}
+/* Volver arriba: más pequeño y discreto (además se oculta sobre la demo) */
+.backtop { width:38px; height:38px; right:14px; bottom:14px; font-size:1rem; opacity:.78; }
+.backtop:hover, .backtop:focus-visible { opacity:1; }
+/* Alto contraste: tarjetas sólidas sin degradados rojizos, bordes claros */
+html.a11y-contrast .card, html.a11y-contrast .a11y-panel, html.a11y-contrast .flow-box, html.a11y-contrast .ba { background:#000; border-color:#fff; }
+html.a11y-contrast .decision h4, html.a11y-contrast .flow-box, html.a11y-contrast .demo-hint { color:#fff; }
+html.a11y-contrast .flow-arrow { color:#fff; }
+html.a11y-contrast .hero h1, html.a11y-contrast .manifesto-text { background:none; color:#fff; -webkit-text-fill-color:#fff; }
+html.a11y-contrast header.hero { background:#000; }
+html.a11y-contrast .contrast-list li { border:2px solid #fff; }
+html.a11y-contrast .available { color:#fff; border-color:#fff; }
+@media (prefers-reduced-motion: reduce){ .ba-label{transition:none} }
