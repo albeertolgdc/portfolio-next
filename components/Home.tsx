@@ -5,6 +5,7 @@ import { HeroCanvas, Reveal, BackToTop, Wow, Preloader, Cursor, ScrambleMagnetic
 import { ModelViewer } from "@/components/Widgets";
 import Gallery from "@/components/Gallery";
 import ContactForm from "@/components/ContactForm";
+import { UiDemo, AccessibilityPanel } from "@/components/Showcase";
 
 export default function Home({ lang }: { lang: Lang }) {
   const t = content[lang];
@@ -20,6 +21,7 @@ export default function Home({ lang }: { lang: Lang }) {
           <p className="kicker">{t.heroKicker}</p>
           <a className="btn" href="#projects">{t.heroCta}</a>
         </div>
+      <figure className="hero-ui"><img src="/assets/UI.gif" alt={lang === "es" ? "Interfaz de Catpuccino en Unity" : "Catpuccino interface in Unity"} /><figcaption>{lang === "es" ? "Catpuccino · UI en Unity" : "Catpuccino · Unity UI"}</figcaption></figure>
       <div className="hero-art" aria-hidden="true"><img src="/assets/2D/Bonnie/conejito.jpg" alt="" /><img src="/assets/2D/Catpuccino/GabrielGDD.png" alt="" /><img src="/assets/2D/mew-hd.jpg" alt="" /><img src="/assets/2D/chicoherido.jpg" alt="" /></div></header>
       <section id="about" data-reveal data-num="01"><div className="container"><div className="about">
         <p className="kicker">{t.aboutKicker}</p>
@@ -45,6 +47,7 @@ export default function Home({ lang }: { lang: Lang }) {
             <ul>{t.catpuccino.contributions.map((c) => <li key={c}>{c}</li>)}</ul>
             <div><span className="tag">Unity UI</span><span className="tag">UX Design</span><span className="tag">Clip Studio Paint</span></div>
             <p><Link className="btn" href={caseHref}>{t.caseStudy}</Link></p>
+            <p><a href="#demo">{lang === "es" ? "▶ Probar la demo jugable de esta UI" : "▶ Try the playable demo of this UI"}</a></p>
             <p><a href="https://mangostudiourjc.itch.io/catpuccino" target="_blank" rel="noreferrer">{t.play} ↗</a></p>
           </article>
           <article className="card" data-reveal>
@@ -59,14 +62,18 @@ export default function Home({ lang }: { lang: Lang }) {
           </article>
         </div>
       </div></section>
-      <section id="lab" data-reveal data-num="03"><div className="container">
+      <section id="demo" data-reveal data-num="03"><div className="container">
+        <h2 style={{ fontSize: "2.6rem" }}>{lang === "es" ? "UI jugable, aquí mismo" : "Playable UI, right here"}</h2>
+        <UiDemo lang={lang} />
+      </div></section>
+      <section id="lab" data-reveal data-num="04"><div className="container">
         <h2 style={{ fontSize: "2.6rem" }}>{t.labTitle}</h2><p style={{ color: "var(--muted)" }}>{t.labBody}</p>
         <div className="grid">
           <article className="card" data-reveal><ModelViewer src="/assets/models/TerrenoTexture.glb" alt="Crystal Terrain 3D model" /><h3>Crystal Terrain</h3><div><span className="tag">Blender</span><span className="tag">Substance Painter</span></div></article>
           <article className="card" data-reveal><ModelViewer src="/assets/models/PincelFin.glb" alt="Brush Prop 3D model" /><h3>Brush Prop</h3><div><span className="tag">Blender</span><span className="tag">Substance Painter</span></div></article>
         </div>
       </div></section>
-      <section id="concept" data-reveal data-num="04"><div className="container">
+      <section id="concept" data-reveal data-num="05"><div className="container">
         <h2 style={{ fontSize: "2.6rem" }}>{t.conceptTitle}</h2>
         <Gallery lang={lang} />
       </div></section>
@@ -78,13 +85,14 @@ export default function Home({ lang }: { lang: Lang }) {
           <li><strong>2026</strong><span>{lang === "es" ? "Último tramo del grado y búsqueda de prácticas como Technical UI Artist" : "Final stage of my degree, seeking an internship as a Technical UI Artist"}</span></li>
         </ol>
       </div></section>
-      <section id="skills" data-reveal data-num="05"><div className="container">
+      <section id="skills" data-reveal data-num="06"><div className="container">
         <h2>{lang === "es" ? "Habilidades y herramientas" : "Skills & tools"}</h2>
         <div className="grid">
           <article className="card" data-reveal><h3>UI / UX</h3><p>{lang === "es" ? "Diseño de interfaces de juego, sistemas UI en Unity y accesibilidad WCAG." : "Game interface design, Unity UI systems and WCAG accessibility."}</p><div><span className="tag">Unity UI</span><span className="tag">Figma</span><span className="tag">Rive</span></div></article>
           <article className="card" data-reveal><h3>{lang === "es" ? "Desarrollo" : "Development"}</h3><p>{lang === "es" ? "Gameplay, backend y servicios en la nube para juegos móviles." : "Gameplay, backend and cloud services for mobile games."}</p><div><span className="tag">C#</span><span className="tag">Firebase</span><span className="tag">Git</span></div></article>
           <article className="card" data-reveal><h3>3D & 2D</h3><p>{lang === "es" ? "Modelado, texturizado PBR, concept art y diseño de personajes." : "Modeling, PBR texturing, concept art and character design."}</p><div><span className="tag">Blender</span><span className="tag">Substance Painter</span><span className="tag">Photoshop</span></div></article>
         </div>
+        <AccessibilityPanel lang={lang} />
       </div></section>
       <ContactForm lang={lang} />
       <footer><div className="container">

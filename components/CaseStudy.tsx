@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { content, type Lang } from "@/data/content";
+import { ProcessVisuals } from "@/components/Showcase";
 
 export default function CaseStudy({ lang }: { lang: Lang }) {
   const t = content[lang];
@@ -19,6 +20,7 @@ export default function CaseStudy({ lang }: { lang: Lang }) {
       <p>{t.catpuccino.challenge}</p>
       <h2>{process}</h2>
       <p>{processBody}</p>
+      <ProcessVisuals lang={lang} />
       <img className="hero-img" src="/assets/2D/Catpuccino/GabrielGDD.png" alt="Gabriel character design and expressions" />
       <h2>{lang === "es" ? "Aportaciones" : "Contributions"}</h2>
       <ul>{t.catpuccino.contributions.map((c) => <li key={c}>{c}</li>)}</ul>
