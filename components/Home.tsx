@@ -47,7 +47,6 @@ export default function Home({ lang }: { lang: Lang }) {
             <ul>{t.catpuccino.contributions.map((c) => <li key={c}>{c}</li>)}</ul>
             <div><span className="tag">Unity UI</span><span className="tag">UX Design</span><span className="tag">Clip Studio Paint</span></div>
             <p><Link className="btn" href={caseHref}>{t.caseStudy}</Link></p>
-            <p><a href="#demo">{lang === "es" ? "▶ Probar la demo jugable de esta UI" : "▶ Try the playable demo of this UI"}</a></p>
             <p><a href="https://mangostudiourjc.itch.io/catpuccino" target="_blank" rel="noreferrer">{t.play} ↗</a></p>
           </article>
           <article className="card" data-reveal>
@@ -58,12 +57,13 @@ export default function Home({ lang }: { lang: Lang }) {
             <ul>{t.mioupet.contributions.map((c) => <li key={c}>{c}</li>)}</ul>
             <div><span className="tag">Unity</span><span className="tag">Firebase</span><span className="tag">C#</span></div>
             <p><Link className="btn" href={lang === "es" ? "/es/proyectos/mioupet" : "/en/projects/mioupet"}>{t.caseStudy}</Link></p>
+            <p><a href="#demo">{lang === "es" ? "▶ Probar la demo jugable de MiouPet" : "▶ Try the playable MiouPet demo"}</a></p>
             <p><a href="https://mangostudiourjc.itch.io/mioupet" target="_blank" rel="noreferrer">{t.download} ↗</a></p>
           </article>
         </div>
       </div></section>
       <section id="demo" data-reveal data-num="03"><div className="container">
-        <h2 style={{ fontSize: "2.6rem" }}>{lang === "es" ? "UI jugable, aquí mismo" : "Playable UI, right here"}</h2>
+        <h2 style={{ fontSize: "2.6rem" }}>{lang === "es" ? "MiouPet jugable, aquí mismo" : "Playable MiouPet, right here"}</h2>
         <UiDemo lang={lang} />
       </div></section>
       <section id="lab" data-reveal data-num="04"><div className="container">

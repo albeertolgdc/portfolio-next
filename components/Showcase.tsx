@@ -2,129 +2,478 @@
 import { useEffect, useRef, useState } from "react";
 import type { Lang } from "@/data/content";
 
-/* ---------- 1. Demo de UI jugable estilo Catpuccino ---------- */
+/* ---------- 1. Demo jugable de MiouPet (recreación web de los sistemas reales) ----------
+   Según la memoria del proyecto (DADM_juego3_memoria): 4 habitaciones con flechas
+   abajo, 4 necesidades con barras, croquetas doradas del minijuego «Lluvia de
+   Comida», cocina con carrusel y regla del 90%, baño en 3 fases, dormitorio con
+   lámpara y despertado al salir, tienda de skins Comprar/Equipar/Equipada.
+   Comidas, accesorios y precios son ejemplos genéricos de la demo. */
 
-type Screen = "menu" | "shop" | "gacha" | "result";
+type Room = 0 | 1 | 2 | 3; // Salón, Baño, Dormitorio, Cocina
+type Face = "normal" | "eating" | "disgust" | "sleeping" | "foamy" | "wet";
 
-const ITEMS = [
-  { id: "latte", icon: "☕", price: 30, es: "Latte de fresa", en: "Strawberry latte" },
-  { id: "cake", icon: "🍰", price: 45, es: "Tarta de queso", en: "Cheesecake" },
-  { id: "plant", icon: "🪴", price: 25, es: "Planta acogedora", en: "Cozy plant" },
-  { id: "lamp", icon: "🛋️", price: 60, es: "Lámpara cálida", en: "Warm lamp" },
+const FOODS = [
+  { id: "fish", icon: "🐟", es: "Pescado", en: "Fish", gain: 22 },
+  { id: "milk", icon: "🥛", es: "Leche", en: "Milk", gain: 14 },
+  { id: "chicken", icon: "🍗", es: "Pollo", en: "Chicken", gain: 26 },
+  { id: "cheese", icon: "🧀", es: "Queso", en: "Cheese", gain: 16 },
 ];
 
-const PRIZES = [
-  { icon: "🐱", es: "¡Gabriel barista!", en: "Barista Gabriel!" },
-  { icon: "🧁", es: "Cupcake arcoíris", en: "Rainbow cupcake" },
-  { icon: "🍩", es: "Dónut de fresa", en: "Strawberry donut" },
-  { icon: "🫖", es: "Tetera vintage", en: "Vintage teapot" },
+const SKINS = [
+  { id: "bow", icon: "🎀", price: 30, es: "Lazo", en: "Bow" },
+  { id: "glasses", icon: "🕶️", price: 50, es: "Gafas de sol", en: "Sunglasses" },
+  { id: "scarf", icon: "🧣", price: 80, es: "Bufanda", en: "Scarf" },
+  { id: "crown", icon: "👑", price: 120, es: "Corona", en: "Crown" },
 ];
+
+const clamp = (v: number) => Math.min(100, Math.max(0, Math.round(v)));
+
+function Cat({ face, skin, dirty }: { face: Face; skin: string | null; dirty: boolean }) {
+  const eyesClosed = face === "sleeping" || face === "eating";
+  return (
+    <svg className="mp-cat" viewBox="0 0 200 190" role="img" aria-label="MiouPet">
+      {/* cola */}
+      <path d="M150 150 q45 -6 38 -48" fill="none" stroke="#8a8f98" strokeWidth="15" strokeLinecap="round" />
+      {/* cuerpo */}
+      <ellipse cx="100" cy="142" rx="52" ry="40" fill="#a7adb8" />
+      <ellipse cx="100" cy="150" rx="30" ry="26" fill="#e8ebf0" />
+      {/* patas */}
+      <ellipse cx="66" cy="178" rx="16" ry="8" fill="#8a8f98" />
+      <ellipse cx="134" cy="178" rx="16" ry="8" fill="#8a8f98" />
+      {/* orejas */}
+      <path d="M52 58 L44 14 L84 34 Z" fill="#a7adb8" />
+      <path d="M148 58 L156 14 L116 34 Z" fill="#a7adb8" />
+      <path d="M56 48 L52 26 L74 36 Z" fill="#f4b8c9" />
+      <path d="M144 48 L148 26 L126 36 Z" fill="#f4b8c9" />
+      {/* cabeza */}
+      <circle cx="100" cy="76" r="52" fill="#b6bcc7" />
+      <path d="M78 30 q6 10 0 18 M100 26 q6 10 0 18 M122 30 q6 10 0 18" stroke="#8a8f98" strokeWidth="5" fill="none" strokeLinecap="round" />
+      {dirty && face !== "foamy" && (
+        <g fill="#9a7b4f" opacity=".55">
+          <circle cx="64" cy="96" r="7" /><circle cx="140" cy="60" r="5" /><circle cx="128" cy="150" r="8" />
+        </g>
+      )}
+      {/* ojos */}
+      {eyesClosed ? (
+        <path d="M64 74 q10 8 20 0 M116 74 q10 8 20 0" stroke="#333" strokeWidth="4" fill="none" strokeLinecap="round" />
+      ) : face === "disgust" ? (
+        <path d="M64 68 l20 12 M84 68 l-20 12 M116 68 l20 12 M136 68 l-20 12" stroke="#333" strokeWidth="4" strokeLinecap="round" />
+      ) : (
+        <g>
+          <circle cx="74" cy="74" r="7" fill="#2e7d5b" /><circle cx="126" cy="74" r="7" fill="#2e7d5b" />
+          <circle cx="74" cy="74" r="3" fill="#111" /><circle cx="126" cy="74" r="3" fill="#111" />
+          <circle cx="76" cy="71" r="1.8" fill="#fff" /><circle cx="128" cy="71" r="1.8" fill="#fff" />
+        </g>
+      )}
+      {/* hocico */}
+      <path d="M94 90 h12 l-6 7 Z" fill="#e58aa9" />
+      {face === "eating" ? (
+        <ellipse cx="100" cy="108" rx="11" ry="9" fill="#7a3b4d" />
+      ) : face === "disgust" ? (
+        <path d="M86 112 q7 -6 14 0 q7 6 14 0" stroke="#333" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+      ) : face === "sleeping" ? (
+        <circle cx="100" cy="106" r="4" fill="none" stroke="#333" strokeWidth="3" />
+      ) : (
+        <path d="M100 97 q0 8 -10 8 M100 97 q0 8 10 8" stroke="#333" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+      )}
+      <path d="M38 88 h30 M42 100 l26 -4 M162 88 h-30 M158 100 l-26 -4" stroke="#d5d9e0" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="58" cy="94" r="8" fill="#f4b8c9" opacity=".7" />
+      <circle cx="142" cy="94" r="8" fill="#f4b8c9" opacity=".7" />
+      {/* accesorios equipados */}
+      {skin === "bow" && <text x="128" y="34" fontSize="34">🎀</text>}
+      {skin === "glasses" && <text x="52" y="88" fontSize="52">🕶️</text>}
+      {skin === "scarf" && <path d="M58 122 q42 18 84 0 l-4 18 q-38 14 -76 0 Z" fill="#c2185b" />}
+      {skin === "crown" && <text x="72" y="30" fontSize="42">👑</text>}
+      {/* espuma del baño */}
+      {face === "foamy" && (
+        <g fill="#ffffff" opacity=".92">
+          <circle cx="62" cy="44" r="15" /><circle cx="88" cy="32" r="18" /><circle cx="116" cy="34" r="16" />
+          <circle cx="140" cy="48" r="13" /><circle cx="52" cy="78" r="11" /><circle cx="150" cy="84" r="12" />
+          <circle cx="76" cy="128" r="13" /><circle cx="124" cy="132" r="14" />
+        </g>
+      )}
+      {face === "wet" && (
+        <g stroke="#7ec8e3" strokeWidth="4" strokeLinecap="round">
+          <path d="M56 110 v16 M84 122 v16 M118 122 v16 M146 108 v16" />
+        </g>
+      )}
+      {face === "sleeping" && (
+        <text x="146" y="52" fontSize="26" fill="#cfd8ff" fontWeight="700">Z z z</text>
+      )}
+    </svg>
+  );
+}
+
+type Drop = { id: number; x: number; y: number; icon: string };
 
 export function UiDemo({ lang }: { lang: Lang }) {
   const es = lang === "es";
-  const [screen, setScreen] = useState<Screen>("menu");
-  const [coins, setCoins] = useState(120);
-  const [owned, setOwned] = useState<string[]>([]);
-  const [prize, setPrize] = useState<(typeof PRIZES)[number] | null>(null);
+  const [room, setRoom] = useState<Room>(0);
+  const [needs, setNeeds] = useState({ hunger: 55, hygiene: 45, fun: 50, sleep: 60 });
+  const [croquetas, setCroquetas] = useState(60);
+  const [face, setFace] = useState<Face>("normal");
   const [status, setStatus] = useState("");
-  const headingRef = useRef<HTMLHeadingElement>(null);
+  const [foodIdx, setFoodIdx] = useState(0);
+  const [bathPhase, setBathPhase] = useState(0); // 0 jabón, 1 ducha, 2 secado
+  const [sleeping, setSleeping] = useState(false);
+  const [shopOpen, setShopOpen] = useState(false);
+  const [owned, setOwned] = useState<string[]>([]);
+  const [equipped, setEquipped] = useState<string | null>(null);
+  const faceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const go = (next: Screen) => {
-    setScreen(next);
-    requestAnimationFrame(() => headingRef.current?.focus());
+  /* minijuego Lluvia de Comida */
+  const [playing, setPlaying] = useState(false);
+  const [drops, setDrops] = useState<Drop[]>([]);
+  const [basketX, setBasketX] = useState(50);
+  const [points, setPoints] = useState(0);
+  const [timeLeft, setTimeLeft] = useState(0);
+  const gameRef = useRef<{ points: number; basketX: number }>({ points: 0, basketX: 50 });
+  const dropId = useRef(0);
+
+  const rooms = es
+    ? ["Salón", "Baño", "Dormitorio", "Cocina"]
+    : ["Living room", "Bathroom", "Bedroom", "Kitchen"];
+  const needLabels = es
+    ? { hunger: "Hambre", hygiene: "Higiene", fun: "Diversión", sleep: "Sueño" }
+    : { hunger: "Hunger", hygiene: "Hygiene", fun: "Fun", sleep: "Sleep" };
+  const needIcons = { hunger: "🍗", hygiene: "🫧", fun: "🎾", sleep: "🌙" };
+
+  const flashFace = (f: Face, ms = 1600) => {
+    setFace(f);
+    if (faceTimer.current) clearTimeout(faceTimer.current);
+    faceTimer.current = setTimeout(() => setFace(sleeping ? "sleeping" : "normal"), ms);
   };
 
-  const buy = (item: (typeof ITEMS)[number]) => {
-    if (owned.includes(item.id)) return;
-    if (coins < item.price) {
-      setStatus(es ? "No tienes monedas suficientes. Prueba el gachapón o reinicia la demo." : "Not enough coins. Try the gacha or reset the demo.");
-      return;
+  const goRoom = (next: Room) => {
+    if (next === room) return;
+    if (sleeping) {
+      setSleeping(false);
+      setFace("normal");
+      setStatus(es ? "Al salir del dormitorio, MiouPet se despierta automáticamente, como en el juego." : "Leaving the bedroom wakes MiouPet automatically, just like in the game.");
     }
-    setCoins((c) => c - item.price);
-    setOwned((o) => [...o, item.id]);
-    setStatus(es ? `Comprado: ${item.es}. Te quedan ${coins - item.price} monedas.` : `Bought: ${item.en}. ${coins - item.price} coins left.`);
+    setRoom(next);
   };
 
-  const pull = () => {
-    if (coins < 50) {
-      setStatus(es ? "El gachapón cuesta 50 monedas y no te llegan. Reinicia la demo para seguir probando." : "A gacha pull costs 50 coins and you are short. Reset the demo to keep trying.");
+  /* dormir: Sueño sube con el tiempo */
+  useEffect(() => {
+    if (!sleeping) return;
+    const id = setInterval(() => {
+      setNeeds((n) => {
+        if (n.sleep >= 100) {
+          setStatus(es ? "Sueño al 100%: MiouPet ha descansado del todo." : "Sleep at 100%: MiouPet is fully rested.");
+          return n;
+        }
+        return { ...n, sleep: clamp(n.sleep + 3) };
+      });
+    }, 700);
+    return () => clearInterval(id);
+  }, [sleeping, es]);
+
+  const toggleLamp = () => {
+    const next = !sleeping;
+    setSleeping(next);
+    setFace(next ? "sleeping" : "normal");
+    setStatus(next
+      ? (es ? "Lámpara apagada: MiouPet duerme y la barra de Sueño se recarga." : "Lamp off: MiouPet sleeps and the Sleep bar refills.")
+      : (es ? "Lámpara encendida: MiouPet se despierta." : "Lamp on: MiouPet wakes up."));
+  };
+
+  const feed = () => {
+    const food = FOODS[foodIdx];
+    if (needs.hunger >= 90) {
+      flashFace("disgust");
+      setStatus(es
+        ? `Hambre al ${needs.hunger}% (≥90%): cara de asco y la comida no se consume, como en el juego.`
+        : `Hunger at ${needs.hunger}% (≥90%): disgust face and the food is not eaten, just like in the game.`);
       return;
     }
-    setCoins((c) => c - 50);
-    const p = PRIZES[Math.floor(Math.random() * PRIZES.length)];
-    setPrize(p);
-    setStatus(es ? `Resultado del gachapón: ${p.es}` : `Gacha result: ${p.en}`);
-    go("result");
+    const next = clamp(needs.hunger + food.gain);
+    setNeeds((n) => ({ ...n, hunger: next }));
+    flashFace("eating");
+    setStatus(es ? `¡Ñam! ${food.es}: Hambre ${needs.hunger}% → ${next}%.` : `Yum! ${food.en}: Hunger ${needs.hunger}% → ${next}%.`);
+  };
+
+  const bathStep = () => {
+    if (bathPhase === 0) {
+      setBathPhase(1); flashFace("foamy", 2600);
+      setNeeds((n) => ({ ...n, hygiene: clamp(n.hygiene + 15) }));
+      setStatus(es ? "Fase 1, enjabonado: burbujas por todas partes. Ahora toca aclarar con la ducha." : "Phase 1, soaping: bubbles everywhere. Now rinse with the shower.");
+    } else if (bathPhase === 1) {
+      setBathPhase(2); flashFace("wet", 2600);
+      setNeeds((n) => ({ ...n, hygiene: clamp(n.hygiene + 20) }));
+      setStatus(es ? "Fase 2, aclarado: sin espuma, pero empapado. En el juego se seca soplando al micrófono; aquí, con el botón Soplar." : "Phase 2, rinsing: foam gone, but soaked. In the game you dry by blowing into the mic; here, with the Blow button.");
+    } else {
+      setBathPhase(0); flashFace("normal");
+      setNeeds((n) => ({ ...n, hygiene: clamp(n.hygiene + 25) }));
+      setStatus(es ? "Fase 3, secado: ¡limpio y seco! Higiene recuperada." : "Phase 3, drying: clean and dry! Hygiene restored.");
+    }
+  };
+
+  const buyOrEquip = (skin: (typeof SKINS)[number]) => {
+    if (equipped === skin.id) return;
+    if (owned.includes(skin.id)) {
+      setEquipped(skin.id);
+      setStatus(es ? `${skin.es} equipado.` : `${skin.en} equipped.`);
+      return;
+    }
+    if (croquetas < skin.price) {
+      setStatus(es
+        ? `Te faltan croquetas doradas: ${skin.es} cuesta ${skin.price} y tienes ${croquetas}. Gana más en Lluvia de Comida, en el Salón.`
+        : `Not enough golden croquettes: ${skin.en} costs ${skin.price} and you have ${croquetas}. Earn more in Food Rain, in the living room.`);
+      return;
+    }
+    setCroquetas((c) => c - skin.price);
+    setOwned((o) => [...o, skin.id]);
+    setEquipped(skin.id);
+    setStatus(es ? `Comprado y equipado: ${skin.es}. Te quedan ${croquetas - skin.price} croquetas doradas.` : `Bought and equipped: ${skin.en}. ${croquetas - skin.price} golden croquettes left.`);
+  };
+
+  /* Lluvia de Comida: versión web corta (en el juego se mueve con el acelerómetro) */
+  const startGame = () => {
+    setPoints(0); setDrops([]); setBasketX(50); setTimeLeft(12);
+    gameRef.current = { points: 0, basketX: 50 };
+    setPlaying(true);
+    setStatus(es ? "¡Lluvia de Comida! Mueve la cesta con el dedo, el ratón o las flechas ← → y atrapa la comida." : "Food Rain! Move the basket with touch, mouse or ← → keys and catch the food.");
+  };
+
+  useEffect(() => {
+    if (!playing) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fallStep = reduced ? 2.2 : 3.4;
+    const spawn = setInterval(() => {
+      dropId.current += 1;
+      const icons = ["🐟", "🍗", "🧀", "🥛", "🍤"];
+      setDrops((d) => [...d.slice(-14), { id: dropId.current, x: 6 + Math.random() * 88, y: -6, icon: icons[Math.floor(Math.random() * icons.length)] }]);
+    }, 650);
+    const tick = setInterval(() => {
+      setDrops((d) => {
+        const next: Drop[] = [];
+        for (const drop of d) {
+          const y = drop.y + fallStep;
+          if (y >= 84) {
+            if (Math.abs(drop.x - gameRef.current.basketX) <= 15) {
+              gameRef.current.points += 20;
+              setPoints(gameRef.current.points);
+            }
+          } else next.push({ ...drop, y });
+        }
+        return next;
+      });
+    }, 50);
+    const clock = setInterval(() => setTimeLeft((t) => t - 1), 1000);
+    const end = setTimeout(() => {
+      setPlaying(false); setDrops([]);
+      const pts = gameRef.current.points;
+      const earned = Math.ceil(pts / 10);
+      setCroquetas((c) => c + earned);
+      setNeeds((n) => ({
+        ...n,
+        fun: clamp(n.fun + pts / 2),
+        hygiene: clamp(n.hygiene - 30),
+        hunger: clamp(n.hunger - 20),
+      }));
+      setStatus(es
+        ? `Fin de la partida: ${pts} puntos → ${earned} croquetas doradas (puntos/10, como en el juego). Diversión sube; Higiene −30 y Hambre −20, igual que en su GameOver.`
+        : `Game over: ${pts} points → ${earned} golden croquettes (points/10, as in the game). Fun goes up; Hygiene −30 and Hunger −20, just like its GameOver.`);
+    }, 12000);
+    return () => { clearInterval(spawn); clearInterval(tick); clearInterval(clock); clearTimeout(end); };
+  }, [playing, es]);
+
+  const moveBasket = (x: number) => {
+    const v = Math.min(94, Math.max(6, x));
+    gameRef.current.basketX = v;
+    setBasketX(v);
   };
 
   const reset = () => {
-    setCoins(120); setOwned([]); setPrize(null); setStatus("");
-    go("menu");
+    setRoom(0); setNeeds({ hunger: 55, hygiene: 45, fun: 50, sleep: 60 });
+    setCroquetas(60); setFace("normal"); setStatus(""); setBathPhase(0);
+    setSleeping(false); setShopOpen(false); setOwned([]); setEquipped(null);
+    setPlaying(false); setDrops([]); setPoints(0);
   };
+
+  const food = FOODS[foodIdx];
+  const bathLabel = [
+    es ? "🧽 Enjabonar" : "🧽 Soap up",
+    es ? "🚿 Aclarar" : "🚿 Rinse",
+    es ? "💨 Soplar (en el juego: micrófono)" : "💨 Blow (in the game: microphone)",
+  ][bathPhase];
 
   return (
     <div className="demo-wrap">
-      <div className="demo-phone" role="group" aria-label={es ? "Demo jugable de interfaz estilo Catpuccino" : "Playable Catpuccino-style interface demo"}>
-        <div className="demo-hud">
-          <span className="demo-logo">🐾 Catpuccino</span>
-          <span className="demo-coins" aria-label={es ? `${coins} monedas` : `${coins} coins`}>🪙 {coins}</span>
+      <div className="mp-phone" role="group" aria-label={es ? "Demo jugable de MiouPet" : "Playable MiouPet demo"}>
+        <div className="mp-hud">
+          <span className="mp-logo">🐱 MiouPet</span>
+          <span className="mp-croquetas" aria-label={es ? `${croquetas} croquetas doradas` : `${croquetas} golden croquettes`}>🟡 {croquetas}</span>
+          <button className="mp-shop-btn" onClick={() => setShopOpen((o) => !o)} aria-expanded={shopOpen}>
+            🛍️ {es ? "Tienda" : "Shop"}
+          </button>
         </div>
 
-        {screen === "menu" && (
-          <div className="demo-screen" key="menu">
-            <img className="demo-gabriel" src="/assets/2D/Catpuccino/GabrielGDD.png" alt="" />
-            <h3 ref={headingRef} tabIndex={-1}>{es ? "¡Bienvenido a la cafetería!" : "Welcome to the café!"}</h3>
-            <p>{es ? "Todo se resuelve con un solo clic, como en el juego." : "Everything resolves in a single click, just like in the game."}</p>
-            <button className="demo-btn primary" onClick={() => go("shop")}>🛍️ {es ? "Tienda" : "Shop"}</button>
-            <button className="demo-btn" onClick={() => go("gacha")}>🎰 {es ? "Gachapón" : "Gacha"}</button>
-          </div>
-        )}
+        <ul className="mp-needs" aria-label={es ? "Necesidades de MiouPet" : "MiouPet needs"}>
+          {(Object.keys(needs) as (keyof typeof needs)[]).map((key) => (
+            <li key={key}>
+              <span className="mp-need-label">{needIcons[key]} {needLabels[key]}</span>
+              <span className="mp-bar" role="progressbar" aria-valuenow={needs[key]} aria-valuemin={0} aria-valuemax={100} aria-label={`${needLabels[key]} ${needs[key]}%`}>
+                <span className={`mp-fill mp-fill-${key}${needs[key] < 30 ? " low" : ""}`} style={{ width: `${needs[key]}%` }} />
+              </span>
+              <span className="mp-need-value">{needs[key]}%</span>
+            </li>
+          ))}
+        </ul>
 
-        {screen === "shop" && (
-          <div className="demo-screen" key="shop">
-            <h3 ref={headingRef} tabIndex={-1}>🛍️ {es ? "Tienda" : "Shop"}</h3>
-            <div className="demo-items">
-              {ITEMS.map((item) => {
-                const has = owned.includes(item.id);
+        {shopOpen ? (
+          <div className="mp-shop">
+            <h3>{es ? "Tienda de skins" : "Skin shop"}</h3>
+            <p>{es ? "Se paga con croquetas doradas, ganadas en Lluvia de Comida." : "Paid with golden croquettes, earned in Food Rain."}</p>
+            <ul>
+              {SKINS.map((skin) => {
+                const isOwned = owned.includes(skin.id);
+                const isEquipped = equipped === skin.id;
                 return (
-                  <button key={item.id} className={`demo-item${has ? " owned" : ""}`} onClick={() => buy(item)} aria-pressed={has}>
-                    <span className="demo-item-icon" aria-hidden="true">{item.icon}</span>
-                    <span>{es ? item.es : item.en}</span>
-                    <span className="demo-price">{has ? (es ? "✓ Tuyo" : "✓ Owned") : `🪙 ${item.price}`}</span>
-                  </button>
+                  <li key={skin.id}>
+                    <span className="mp-skin-icon" aria-hidden="true">{skin.icon}</span>
+                    <span className="mp-skin-name">{es ? skin.es : skin.en}<small>🟡 {skin.price}</small></span>
+                    <button
+                      className={`mp-btn small${isEquipped ? " equipped" : ""}`}
+                      onClick={() => buyOrEquip(skin)}
+                      disabled={isEquipped}
+                      aria-pressed={isEquipped}
+                    >
+                      {isEquipped ? (es ? "Equipada" : "Equipped") : isOwned ? (es ? "Equipar" : "Equip") : (es ? "Comprar" : "Buy")}
+                    </button>
+                  </li>
                 );
               })}
+            </ul>
+            <button className="mp-btn ghost" onClick={() => setShopOpen(false)}>← {es ? "Volver a la casa" : "Back home"}</button>
+          </div>
+        ) : (
+          <>
+            <div className={`mp-room mp-room-${room}${sleeping ? " dark" : ""}`}>
+              <span className="mp-room-name">{rooms[room]}</span>
+              {room === 0 && <span className="mp-prop mp-prop-sofa" aria-hidden="true">🛋️</span>}
+              {room === 1 && <span className="mp-prop mp-prop-tub" aria-hidden="true">🛁</span>}
+              {room === 2 && (
+                <button className="mp-lamp" onClick={toggleLamp} aria-pressed={sleeping} aria-label={es ? "Lámpara: tocar para dormir o despertar" : "Lamp: tap to sleep or wake"}>
+                  {sleeping ? "🌑" : "💡"}
+                </button>
+              )}
+              {room === 3 && <span className="mp-prop mp-prop-kitchen" aria-hidden="true">🍳</span>}
+
+              {playing ? (
+                <div
+                  className="mp-rain"
+                  tabIndex={0}
+                  role="application"
+                  aria-label={es ? "Lluvia de Comida: usa las flechas izquierda y derecha para mover la cesta" : "Food Rain: use left and right arrows to move the basket"}
+                  onPointerMove={(e) => {
+                    const r = e.currentTarget.getBoundingClientRect();
+                    moveBasket(((e.clientX - r.left) / r.width) * 100);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "ArrowLeft") { e.preventDefault(); moveBasket(gameRef.current.basketX - 8); }
+                    if (e.key === "ArrowRight") { e.preventDefault(); moveBasket(gameRef.current.basketX + 8); }
+                  }}
+                >
+                  <span className="mp-rain-hud">{es ? "Puntos" : "Points"}: {points} · ⏱ {Math.max(0, timeLeft)}s</span>
+                  {drops.map((d) => (
+                    <span key={d.id} className="mp-drop" style={{ left: `${d.x}%`, top: `${d.y}%` }} aria-hidden="true">{d.icon}</span>
+                  ))}
+                  <span className="mp-basket" style={{ left: `${basketX}%` }} aria-hidden="true">🧺🐱</span>
+                </div>
+              ) : (
+                <div
+                  className="mp-pet"
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={(e) => { e.preventDefault(); if (room === 3) feed(); }}
+                >
+                  <Cat face={face} skin={equipped} dirty={needs.hygiene < 50} />
+                </div>
+              )}
             </div>
-            <button className="demo-btn ghost" onClick={() => go("menu")}>← {es ? "Volver" : "Back"}</button>
-          </div>
-        )}
 
-        {screen === "gacha" && (
-          <div className="demo-screen" key="gacha">
-            <h3 ref={headingRef} tabIndex={-1}>🎰 {es ? "Gachapón" : "Gacha"}</h3>
-            <div className="demo-capsule" aria-hidden="true">🔮</div>
-            <p>{es ? "Una tirada, un premio. Sin menús intermedios." : "One pull, one prize. No intermediate menus."}</p>
-            <button className="demo-btn primary" onClick={pull}>{es ? "Tirar" : "Pull"} · 🪙 50</button>
-            <button className="demo-btn ghost" onClick={() => go("menu")}>← {es ? "Volver" : "Back"}</button>
-          </div>
-        )}
+            <div className="mp-actions">
+              {room === 0 && !playing && (
+                <>
+                  <p>{es ? "Aquí está el minijuego que da croquetas doradas y sube Diversión (en Android se mueve inclinando el móvil)." : "Here is the minigame that earns golden croquettes and raises Fun (on Android you move by tilting the phone)."}</p>
+                  <button className="mp-btn primary" onClick={startGame}>🌧️ {es ? "Jugar a Lluvia de Comida (12 s)" : "Play Food Rain (12 s)"}</button>
+                </>
+              )}
+              {room === 0 && playing && (
+                <div className="mp-rain-controls">
+                  <button className="mp-btn" onClick={() => moveBasket(gameRef.current.basketX - 14)} aria-label={es ? "Mover cesta a la izquierda" : "Move basket left"}>←</button>
+                  <span>{es ? "Atrapa la comida que cae" : "Catch the falling food"}</span>
+                  <button className="mp-btn" onClick={() => moveBasket(gameRef.current.basketX + 14)} aria-label={es ? "Mover cesta a la derecha" : "Move basket right"}>→</button>
+                </div>
+              )}
+              {room === 1 && (
+                <>
+                  <p>{es ? "Baño en 3 fases: enjabonado → aclarado → secado, como en el juego." : "Bath in 3 phases: soap → rinse → dry, as in the game."}</p>
+                  <button className="mp-btn primary" onClick={bathStep}>{bathLabel}</button>
+                </>
+              )}
+              {room === 2 && (
+                <>
+                  <p>{sleeping
+                    ? (es ? "Durmiendo… la barra de Sueño se recarga. Si cambias de habitación, se despierta." : "Sleeping… the Sleep bar refills. Change rooms and it wakes up.")
+                    : (es ? "Toca la lámpara para apagarla y que MiouPet duerma." : "Tap the lamp to turn it off and let MiouPet sleep.")}</p>
+                  <button className="mp-btn primary" onClick={toggleLamp}>{sleeping ? (es ? "💡 Encender y despertar" : "💡 Turn on and wake") : (es ? "🌙 Apagar y dormir" : "🌙 Turn off and sleep")}</button>
+                </>
+              )}
+              {room === 3 && (
+                <>
+                  <div className="mp-carousel">
+                    <button className="mp-btn small" onClick={() => setFoodIdx((foodIdx + FOODS.length - 1) % FOODS.length)} aria-label={es ? "Comida anterior" : "Previous food"}>←</button>
+                    <span
+                      className="mp-food"
+                      draggable
+                      onDragStart={(e) => e.dataTransfer.setData("text/plain", food.id)}
+                      title={es ? "Arrastra la comida hasta MiouPet o pulsa Dar de comer" : "Drag the food to MiouPet or press Feed"}
+                    >
+                      <span aria-hidden="true">{food.icon}</span> {es ? food.es : food.en}
+                    </span>
+                    <button className="mp-btn small" onClick={() => setFoodIdx((foodIdx + 1) % FOODS.length)} aria-label={es ? "Comida siguiente" : "Next food"}>→</button>
+                  </div>
+                  <button className="mp-btn primary" onClick={feed}>{es ? `Dar de comer (+${food.gain} Hambre)` : `Feed (+${food.gain} Hunger)`}</button>
+                  <p className="mp-hint-small">{es ? "También puedes arrastrar la comida sobre MiouPet. Con Hambre ≥90% pondrá cara de asco." : "You can also drag the food onto MiouPet. At Hunger ≥90% it will make a disgust face."}</p>
+                </>
+              )}
+            </div>
 
-        {screen === "result" && prize && (
-          <div className="demo-screen" key="result">
-            <h3 ref={headingRef} tabIndex={-1}>{es ? "¡Premio!" : "Prize!"}</h3>
-            <div className="demo-prize" aria-hidden="true">{prize.icon}</div>
-            <p className="demo-prize-name">{es ? prize.es : prize.en}</p>
-            <button className="demo-btn primary" onClick={() => go("gacha")}>{es ? "Tirar otra vez" : "Pull again"}</button>
-            <button className="demo-btn ghost" onClick={() => go("menu")}>← {es ? "Menú principal" : "Main menu"}</button>
-          </div>
+            <nav className="mp-nav" aria-label={es ? "Habitaciones" : "Rooms"}>
+              <span className="mp-nav-arrow">
+                {room > 0 && (
+                  <button className="mp-btn small" onClick={() => goRoom((room - 1) as Room)} aria-label={es ? `Ir a ${rooms[room - 1]}` : `Go to ${rooms[room - 1]}`}>◀</button>
+                )}
+              </span>
+              <span className="mp-tabs">
+                {rooms.map((name, i) => (
+                  <button
+                    key={name}
+                    className={`mp-tab${room === i ? " on" : ""}`}
+                    onClick={() => goRoom(i as Room)}
+                    aria-current={room === i ? "true" : undefined}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </span>
+              <span className="mp-nav-arrow">
+                {room < 3 && (
+                  <button className="mp-btn small" onClick={() => goRoom((room + 1) as Room)} aria-label={es ? `Ir a ${rooms[room + 1]}` : `Go to ${rooms[room + 1]}`}>▶</button>
+                )}
+              </span>
+            </nav>
+          </>
         )}
       </div>
 
       <div className="demo-side">
-        <p className="demo-hint">👆 {es ? "Pruébala: toca los botones, compra en la tienda y tira del gachapón." : "Try it: tap the buttons, buy in the shop and pull the gacha."}</p>
+        <p className="demo-hint">👆 {es ? "Pruébala: recorre las 4 habitaciones, cuida las barras y gana croquetas en Lluvia de Comida." : "Try it: walk through the 4 rooms, look after the bars and earn croquettes in Food Rain."}</p>
         <p>{es
-          ? "Es una recreación en código web del sistema de menús de Catpuccino: estados hover y pulsado, transiciones entre pantallas y flujos de un solo clic. El original son más de 20 pantallas funcionando en Unity."
-          : "A web-code recreation of Catpuccino's menu system: hover and pressed states, screen transitions and one-click flows. The original is 20+ screens running in Unity."}</p>
+          ? "Recreación web de los sistemas reales de MiouPet, el juego Android en Unity donde programé el gameplay y el backend (minijuego con acelerómetro y ranking en Firebase): habitaciones con flechas, necesidades, cocina con la regla del 90%, baño en 3 fases, lámpara para dormir y tienda de skins. Comidas, accesorios y precios son ejemplos de la demo; el secado soplando al micrófono y el acelerómetro se adaptan aquí a botón y puntero/flechas."
+          : "A web recreation of MiouPet's real systems, the Android Unity game where I programmed the gameplay and backend (accelerometer minigame and Firebase ranking): rooms with arrows, needs, kitchen with the 90% rule, 3-phase bath, lamp to sleep and a skin shop. Foods, accessories and prices are demo examples; mic-blowing to dry and the accelerometer are adapted here to a button and pointer/keys."}</p>
         <p aria-live="polite" className="demo-status">{status}</p>
         <button className="btn" onClick={reset}>{es ? "Reiniciar demo" : "Reset demo"}</button>
       </div>
