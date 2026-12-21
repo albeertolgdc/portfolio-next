@@ -256,3 +256,6 @@ html.a11y-contrast header.hero { background:#000; }
 html.a11y-contrast .contrast-list li { border:2px solid #fff; }
 html.a11y-contrast .available { color:#fff; border-color:#fff; }
 @media (prefers-reduced-motion: reduce){ .ba-label{transition:none} }
+/* Alto contraste: sin resplandor/anillo escarlata del cursor ni halo rojizo al pasar el ratón; tarjetas negro sólido también en hover */
+html.a11y-contrast .cursor-glow, html.a11y-contrast .cursor-ring { display:none !important; }
+html.a11y-contrast .card:hover, html.a11y-contrast .a11y-panel:hover, html.a11y-contrast .flow-box:hover, html.a11y-contrast .ba:hover { background:#000; border-color:#fff; box-shadow:none; }
