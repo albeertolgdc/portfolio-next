@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { content, type Lang } from "@/data/content";
-import { ProcessVisuals } from "@/components/Showcase";
+import { ProcessVisuals, MiouPetProcess } from "@/components/Showcase";
 
 export default function CaseStudy({ lang }: { lang: Lang }) {
   const t = content[lang];
@@ -44,9 +44,12 @@ export function MiouPetCase({ lang }: { lang: Lang }) {
       <p>{t.mioupet.desc}</p>
       <h2>{es ? "El reto" : "The challenge"}</h2>
       <p>{es ? "Crear una mascota virtual para Android con un minijuego físico controlado por inclinación y una clasificación mundial en tiempo real." : "Build an Android virtual pet with a tilt-controlled physics minigame and a real-time global leaderboard."}</p>
+      <h2>{es ? "Proceso" : "Process"}</h2>
+      <p>{es ? "Mi parte de MiouPet fue conectar el juego con el móvil y con la nube: un minijuego que se juega inclinando el teléfono y un ranking mundial que guarda tu récord sin pedirte registro." : "My part of MiouPet was connecting the game to the phone and to the cloud: a minigame you play by tilting the device, and a global leaderboard that keeps your record without asking you to sign up."}</p>
+      <MiouPetProcess lang={lang} />
       <h2>{es ? "Aportaciones" : "Contributions"}</h2>
       <ul>{t.mioupet.contributions.map((c) => <li key={c}>{c}</li>)}</ul>
-<h2>{es ? "Resultado" : "Result"}</h2>
+      <h2>{es ? "Resultado" : "Result"}</h2>
       <p>{es ? "Minijuego de «Lluvia de Comida» jugable con acelerómetro y ranking online persistente en la nube." : "A playable «Food Rain» minigame with accelerometer controls and a persistent cloud ranking."}</p>
       <div><span className="tag">Unity</span><span className="tag">Firebase</span><span className="tag">C#</span></div>
       <p style={{ marginTop: "2rem" }}><a className="btn" href="https://mangostudiourjc.itch.io/mioupet" target="_blank" rel="noreferrer">{t.download} ↗</a></p>

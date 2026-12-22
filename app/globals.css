@@ -222,3 +222,9 @@ html.a11y-contrast .available { color:#fff; border-color:#fff; }
 /* Alto contraste: sin resplandor/anillo escarlata del cursor ni halo rojizo al pasar el ratón; tarjetas negro sólido también en hover */
 html.a11y-contrast .cursor-glow, html.a11y-contrast .cursor-ring { display:none !important; }
 html.a11y-contrast .card:hover, html.a11y-contrast .a11y-panel:hover, html.a11y-contrast .flow-box:hover, html.a11y-contrast .ba:hover { background:#000; border-color:#fff; box-shadow:none; }
+
+/* Cajas de flujo con descripción (MiouPet): texto secundario bajo el título */
+.flow-box-room { display:flex; flex-direction:column; gap:.15rem; max-width:230px; }
+.flow-box-room small { font-weight:400; color:var(--muted); line-height:1.45; }
+html.a11y-contrast .flow-box-room small { color:#fff; }
+@media (max-width:640px){ .flow-box-room { max-width:none; } }

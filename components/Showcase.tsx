@@ -176,6 +176,63 @@ export function ProcessVisuals({ lang }: { lang: Lang }) {
   );
 }
 
+/* ---------- Proceso MiouPet: flujo de habitaciones + decisiones ---------- */
+
+export function MiouPetProcess({ lang }: { lang: Lang }) {
+  const es = lang === "es";
+  const flow = es
+    ? [
+        { room: "Salón", need: "Diversión", desc: "«Lluvia de Comida» con el acelerómetro" },
+        { room: "Cocina", need: "Hambre", desc: "arrastrar comida hasta saciarla" },
+        { room: "Baño", need: "Higiene", desc: "jabón, ducha y secado soplando al micrófono" },
+        { room: "Dormitorio", need: "Sueño", desc: "lámpara para dormir y recuperar energía" },
+      ]
+    : [
+        { room: "Living room", need: "Fun", desc: "«Food Rain» with the accelerometer" },
+        { room: "Kitchen", need: "Hunger", desc: "drag food until she's full" },
+        { room: "Bathroom", need: "Hygiene", desc: "soap, shower and drying by blowing into the mic" },
+        { room: "Bedroom", need: "Sleep", desc: "lamp off to rest and recover energy" },
+      ];
+  const decisions = es
+    ? [
+        { title: "El sensor es el mando", body: "En «Lluvia de Comida» no hay botones: inclinas el móvil y la mascota se mueve con el acelerómetro (Input System). Al terminar, los puntos se convierten en croquetas doradas (puntos/10) y la partida deja huella en el resto del juego: sube Diversión, pero bajan Higiene y Hambre. Jugar tiene consecuencias, como cuidar de verdad." },
+        { title: "Ranking sin fricción", body: "El Top 10 mundial vive en Firebase Realtime Database y no pide cuenta: tu identidad es el ID único del dispositivo. Antes de escribir, el sistema lee tu récord guardado y solo lo sobrescribe si la nueva puntuación lo supera, así una mala partida nunca borra tu mejor marca." },
+        { title: "Persistencia que no se pierde", body: "Monedas, necesidades y récord se guardan localmente y en la nube, para que cerrar la app no reinicie a tu mascota: vuelves y sigue donde la dejaste." },
+      ]
+    : [
+        { title: "The sensor is the controller", body: "«Food Rain» has no buttons: you tilt the phone and the pet moves with the accelerometer (Input System). When the run ends, points become golden kibble (points/10) and the session leaves a mark on the rest of the game: Fun goes up, but Hygiene and Hunger go down. Playing has consequences, like real care." },
+        { title: "A leaderboard with no friction", body: "The global Top 10 lives in Firebase Realtime Database and needs no account: your identity is the device's unique ID. Before writing, the system reads your stored record and only overwrites it if the new score beats it, so a bad run never erases your best mark." },
+        { title: "Persistence that sticks", body: "Coins, needs and record are saved locally and in the cloud, so closing the app doesn't reset your pet: you come back and she's right where you left her." },
+      ];
+  return (
+    <>
+      <h3>{es ? "Mapa de flujo" : "Screen flow map"}</h3>
+      <p>{es ? "Cuatro habitaciones, cuatro necesidades que se mueven entre sí:" : "Four rooms, four needs that affect each other:"}</p>
+      <ol className="flow" aria-label={es ? "Flujo de habitaciones de MiouPet" : "MiouPet room flow"}>
+        {flow.map((step, i) => (
+          <li key={step.room} className="flow-step">
+            <span className="flow-box flow-box-room">
+              <strong>{step.room} — {step.need}</strong>
+              <small>{step.desc}</small>
+            </span>
+            {i < flow.length - 1 && <span className="flow-arrow" aria-hidden="true">→</span>}
+          </li>
+        ))}
+        <li className="flow-return">{es ? "↩ Y todo vuelve al salón, con las barras actualizadas" : "↩ And everything returns to the living room, bars updated"}</li>
+      </ol>
+      <h3>{es ? "Decisiones de diseño" : "Design decisions"}</h3>
+      <div className="decision-grid">
+        {decisions.map((d) => (
+          <article key={d.title} className="card decision">
+            <h4>{d.title}</h4>
+            <p>{d.body}</p>
+          </article>
+        ))}
+      </div>
+    </>
+  );
+}
+
 /* ---------- Accesibilidad demostrada ---------- */
 
 const CONTRAST = [
