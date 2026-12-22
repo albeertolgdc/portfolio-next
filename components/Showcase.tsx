@@ -53,20 +53,34 @@ export function ProcessVisuals({ lang }: { lang: Lang }) {
         <img className="ba-after" src="/assets/UI.gif" alt={es ? "Interfaz final de Catpuccino" : "Catpuccino final interface"} draggable={false} />
         <div className="ba-before" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} aria-hidden="true">
           <svg viewBox="0 0 652 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label={es ? "Wireframe recreado del HUD de la cafetería de Catpuccino" : "Recreated wireframe of Catpuccino's café HUD"}>
-            {/* Escena: suelo azul-grisáceo a pantalla completa */}
+            {/* Escena isométrica simplificada: rejilla 30°/-30° (dy/dx = 0,577),
+                aristas verticales verticales. Rombo de suelo y volumen levantado
+                desde la misma huella: frente (350,345), izquierda (200,258),
+                fondo (370,160), derecha (520,247), altura 95. */}
             <rect x="0" y="0" width="652" height="400" fill="#b9c7cf" />
-            <polygon points="40,318 326,196 618,318 330,392" fill="#a7bcc7" stroke="#7d97a5" strokeWidth="2" strokeDasharray="7 5" />
-            {/* Edificio isométrico de la cafetería, ligeramente a la derecha */}
-            <polygon points="196,128 392,64 540,128 344,192" fill="#e8c9a8" stroke="#8a6a52" strokeWidth="3" />
-            <polygon points="196,128 344,192 344,338 196,274" fill="#f6ead6" stroke="#8a6a52" strokeWidth="3" />
-            <polygon points="344,192 540,128 540,274 344,338" fill="#e5d3b8" stroke="#8a6a52" strokeWidth="3" />
-            <polygon points="226,116 392,62 510,116 344,170" fill="#c98d6b" stroke="#8a6a52" strokeWidth="2" strokeDasharray="7 5" />
-            {/* Interior: barra, mesas y sillas */}
-            <polygon points="360,214 500,172 500,196 360,240" fill="#a9744f" stroke="#7c5236" strokeWidth="2" />
-            <polygon points="360,240 500,196 500,252 360,298" fill="#8a5a3b" stroke="#7c5236" strokeWidth="2" />
-            {[0,1,2].map((i)=>(<g key={i}><circle cx={252+i*64} cy={232+i*22} r="17" fill="#fff7ea" stroke="#8a6a52" strokeWidth="2" /><circle cx={252+i*64} cy={232+i*22} r="6" fill="#e8b7c3" /><rect x={224+i*64} y={220+i*22} width="12" height="12" rx="3" fill="#d9a05b" /><rect x={272+i*64} y={240+i*22} width="12" height="12" rx="3" fill="#d9a05b" /></g>))}
-            <rect x="222" y="150" width="86" height="52" rx="6" fill="#cfe8ef" stroke="#7d97a5" strokeWidth="2" strokeDasharray="6 4" />
-            <line x1="265" y1="150" x2="265" y2="202" stroke="#7d97a5" strokeWidth="2" />
+            {/* Suelo: rombo isométrico */}
+            <polygon points="330,385 90,247 330,109 570,247" fill="#a7bcc7" stroke="#7d97a5" strokeWidth="2" strokeDasharray="7 5" strokeLinejoin="round" />
+            {/* Paredes del bloque (cara izquierda y cara derecha) */}
+            <polygon points="200,258 350,345 350,250 200,163" fill="#f6ead6" stroke="#8a6a52" strokeWidth="3" strokeLinejoin="round" />
+            <polygon points="350,345 520,247 520,152 350,250" fill="#e5d3b8" stroke="#8a6a52" strokeWidth="3" strokeLinejoin="round" />
+            {/* Abertura de la cafetería en la cara derecha, siguiendo el eje isométrico */}
+            <polygon points="381,327 489,265 489,207 381,269" fill="#f7d9b0" stroke="#8a6a52" strokeWidth="2" strokeLinejoin="round" />
+            <line x1="435" y1="296" x2="435" y2="238" stroke="#8a6a52" strokeWidth="2" />
+            {/* Puerta simple en la cara izquierda */}
+            <polygon points="255,290 300,316 300,258 255,232" fill="#a9744f" stroke="#7c5236" strokeWidth="2" strokeLinejoin="round" />
+            {/* Tejado: losa con el mismo rombo de la huella, levantada 10px */}
+            <polygon points="200,163 350,250 350,240 200,153" fill="#b57a56" stroke="#8a6a52" strokeWidth="2" strokeLinejoin="round" />
+            <polygon points="350,250 520,152 520,142 350,240" fill="#c98d6b" stroke="#8a6a52" strokeWidth="2" strokeLinejoin="round" />
+            <polygon points="200,153 370,55 520,142 350,240" fill="#d9a37e" stroke="#8a6a52" strokeWidth="3" strokeLinejoin="round" />
+            {/* Dos mesas redondas: elipses isométricas (ry = rx × 0,577) */}
+            <g stroke="#8a6a52" strokeWidth="2">
+              <line x1="235" y1="322" x2="235" y2="338" />
+              <ellipse cx="235" cy="340" rx="13" ry="7" fill="#d9c3a5" />
+              <ellipse cx="235" cy="318" rx="28" ry="16" fill="#fff7ea" />
+              <line x1="315" y1="357" x2="315" y2="371" />
+              <ellipse cx="315" cy="373" rx="11" ry="6" fill="#d9c3a5" />
+              <ellipse cx="315" cy="353" rx="24" ry="14" fill="#fff7ea" />
+            </g>
             {/* Máquina gachapón celeste a la derecha de la fachada */}
             <g>
               <rect x="548" y="198" width="44" height="106" rx="10" fill="#a8d8ea" stroke="#4a7d94" strokeWidth="3" />
