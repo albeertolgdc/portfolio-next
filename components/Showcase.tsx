@@ -69,49 +69,54 @@ export function ProcessVisuals({ lang }: { lang: Lang }) {
             <line x1="265" y1="150" x2="265" y2="202" stroke="#7d97a5" strokeWidth="2" />
             {/* Máquina gachapón celeste a la derecha de la fachada */}
             <g>
-              <rect x="522" y="176" width="46" height="128" rx="10" fill="#a8d8ea" stroke="#4a7d94" strokeWidth="3" />
-              <circle cx="545" cy="206" r="19" fill="#eaf7fc" stroke="#4a7d94" strokeWidth="2" />
-              <circle cx="537" cy="200" r="5" fill="#f6a8bc" /><circle cx="552" cy="198" r="5" fill="#f9d976" /><circle cx="545" cy="212" r="5" fill="#9fd8b4" />
-              <circle cx="545" cy="248" r="10" fill="#fff" stroke="#4a7d94" strokeWidth="2" />
-              <rect x="532" y="272" width="26" height="18" rx="4" fill="#7fb8cc" stroke="#4a7d94" strokeWidth="2" />
+              <rect x="548" y="198" width="44" height="106" rx="10" fill="#a8d8ea" stroke="#4a7d94" strokeWidth="3" />
+              <circle cx="570" cy="224" r="17" fill="#eaf7fc" stroke="#4a7d94" strokeWidth="2" />
+              <circle cx="563" cy="218" r="5" fill="#f6a8bc" /><circle cx="577" cy="216" r="5" fill="#f9d976" /><circle cx="570" cy="230" r="5" fill="#9fd8b4" />
+              <circle cx="570" cy="262" r="9" fill="#fff" stroke="#4a7d94" strokeWidth="2" />
+              <rect x="558" y="280" width="24" height="16" rx="4" fill="#7fb8cc" stroke="#4a7d94" strokeWidth="2" />
             </g>
             {/* Gabriel diminuto junto al gachapón */}
             <g stroke="#6b4a3a" strokeWidth="2">
-              <path d="M498 306 l-5 -12 M512 306 l5 -12" fill="none" />
-              <circle cx="505" cy="316" r="11" fill="#fff3e0" />
-              <circle cx="501" cy="315" r="1.8" fill="#6b4a3a" stroke="none" /><circle cx="509" cy="315" r="1.8" fill="#6b4a3a" stroke="none" />
-              <path d="M501 322 q4 3 8 0" fill="none" />
-              <rect x="497" y="327" width="16" height="15" rx="5" fill="#f6c9d4" />
+              <path d="M518 312 l-5 -12 M532 312 l5 -12" fill="none" />
+              <circle cx="525" cy="322" r="11" fill="#fff3e0" />
+              <circle cx="521" cy="321" r="1.8" fill="#6b4a3a" stroke="none" /><circle cx="529" cy="321" r="1.8" fill="#6b4a3a" stroke="none" />
+              <path d="M521 328 q4 3 8 0" fill="none" />
+              <rect x="517" y="333" width="16" height="15" rx="5" fill="#f6c9d4" />
             </g>
             {/* Barras superiores malva oscuro pegadas a los bordes */}
-            <rect x="65" y="8" width="196" height="34" fill="#6e4a5f" stroke="#4e3243" strokeWidth="2" />
-            <rect x="8" y="8" width="42" height="42" rx="6" fill="#f2a7bb" stroke="#c97b92" strokeWidth="2" />
-            <path d="M18 21 h22 M18 29 h22 M18 37 h22" stroke="#fff" strokeWidth="4" strokeLinecap="round" />
-            <rect x="82" y="17" width="26" height="16" rx="3" fill="#cfe8c9" stroke="#5c7a55" strokeWidth="2" />
-            <text x="116" y="32" fontSize="19" fontWeight="700" fill="#fff">20</text>
-            <circle cx="162" cy="25" r="10" fill="#f9d976" stroke="#c49a2e" strokeWidth="2" />
-            <text x="180" y="32" fontSize="19" fontWeight="700" fill="#fff">0</text>
-            <rect x="359" y="8" width="293" height="34" fill="#6e4a5f" stroke="#4e3243" strokeWidth="2" />
-            <text x="372" y="31" fontSize="16" fontWeight="700" fill="#fff">{es ? "Satisfacción: 100 %" : "Satisfaction: 100 %"}</text>
-            <text x="528" y="31" fontSize="16" fontWeight="700" fill="#fff">220 $</text>
-            <text x="592" y="31" fontSize="16" fontWeight="700" fill="#fff">07:50h</text>
+            <rect x="65" y="16" width="196" height="32" fill="#6e4a5f" stroke="#4e3243" strokeWidth="2" />
+            <rect x="8" y="14" width="42" height="40" rx="6" fill="#f2a7bb" stroke="#c97b92" strokeWidth="2" />
+            <path d="M18 26 h22 M18 34 h22 M18 42 h22" stroke="#fff" strokeWidth="4" strokeLinecap="round" />
+            <rect x="82" y="24" width="26" height="16" rx="3" fill="#cfe8c9" stroke="#5c7a55" strokeWidth="2" />
+            <text x="116" y="39" fontSize="19" fontWeight="700" fill="#fff">20</text>
+            <circle cx="162" cy="32" r="10" fill="#f9d976" stroke="#c49a2e" strokeWidth="2" />
+            <text x="180" y="39" fontSize="19" fontWeight="700" fill="#fff">0</text>
+            <rect x="359" y="16" width="293" height="32" fill="#6e4a5f" stroke="#4e3243" strokeWidth="2" />
+            <text x="372" y="38" fontSize="16" fontWeight="700" fill="#fff">{es ? "Satisfacción: 100 %" : "Satisfaction: 100 %"}</text>
+            <text x="528" y="38" fontSize="16" fontWeight="700" fill="#fff">220 $</text>
+            <text x="592" y="38" fontSize="16" fontWeight="700" fill="#fff">07:50h</text>
             {/* Píldora central Día 1 */}
-            <rect x="294" y="48" width="64" height="27" rx="13" fill="#ff7a6b" stroke="#d95545" strokeWidth="2" />
-            <text x="326" y="67" textAnchor="middle" fontSize="16" fontWeight="800" fill="#fff">{es ? "Día 1" : "Day 1"}</text>
+            <rect x="294" y="56" width="64" height="27" rx="13" fill="#ff7a6b" stroke="#d95545" strokeWidth="2" />
+            <text x="326" y="75" textAnchor="middle" fontSize="16" fontWeight="800" fill="#fff">{es ? "Día 1" : "Day 1"}</text>
             {/* Botón trapecial Tienda abajo-izquierda */}
-            <polygon points="28,360 108,360 96,392 16,392" fill="#ff7a6b" stroke="#d95545" strokeWidth="2" />
-            <text x="62" y="382" textAnchor="middle" fontSize="17" fontWeight="800" fill="#fff">{es ? "Tienda" : "Shop"}</text>
+            <polygon points="4,368 74,368 66,398 0,398" fill="#ff7a6b" stroke="#d95545" strokeWidth="2" />
+            <text x="36" y="389" textAnchor="middle" fontSize="15" fontWeight="800" fill="#fff">{es ? "Tienda" : "Shop"}</text>
             {/* Panel beige que entra recortado desde el borde inferior */}
             <g>
-              <rect x="404" y="366" width="144" height="52" rx="14" fill="#f3e3c2" stroke="#c9a86a" strokeWidth="2" />
-              <circle cx="476" cy="384" r="11" fill="#ff7a6b" stroke="#d95545" strokeWidth="2" />
-              <path d="M470 384 h12 M476 378 v12" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+              <rect x="472" y="380" width="116" height="44" rx="14" fill="#f3e3c2" stroke="#c9a86a" strokeWidth="2" />
+              <circle cx="530" cy="396" r="10" fill="#ff7a6b" stroke="#d95545" strokeWidth="2" />
+              <path d="M525 396 h10 M530 391 v10" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
             </g>
             {/* Forma rosa pálido recortada en el borde derecho */}
             <g>
               <ellipse cx="668" cy="216" rx="62" ry="54" fill="#f9d3dd" stroke="#d99aab" strokeWidth="2" />
               <path d="M618 228 q7 6 14 0" fill="none" stroke="#a85d73" strokeWidth="3" strokeLinecap="round" />
               <circle cx="624" cy="208" r="3" fill="#a85d73" />
+            </g>
+            {/* Forma rosa con play recortada en el borde izquierdo */}
+            <g>
+              <ellipse cx="-18" cy="216" rx="58" ry="52" fill="#f9d3dd" stroke="#d99aab" strokeWidth="2" />
+              <polygon points="14,202 14,230 38,216" fill="#e56b8c" stroke="#c24e6e" strokeWidth="2" strokeLinejoin="round" />
             </g>
           </svg>
         </div>
@@ -130,6 +135,7 @@ export function ProcessVisuals({ lang }: { lang: Lang }) {
           aria-valuetext={es ? `${pos}% wireframe, ${100 - pos}% final` : `${pos}% wireframe, ${100 - pos}% final`}
         />
       </div>
+      <p className="ba-note">{es ? "Wireframe recreado de la pantalla HUD; el GIF final recorre menú, tienda y pausa." : "Recreated wireframe of the HUD screen; the final GIF cycles through menu, shop and pause."}</p>
 
       <h3>{es ? "Mapa de flujo de pantallas" : "Screen flow map"}</h3>
       <p>{es ? "El recorrido principal del jugador: del menú a la recompensa sin callejones sin salida; todo vuelve al HUD." : "The player's main journey: from menu to reward with no dead ends; everything returns to the HUD."}</p>
