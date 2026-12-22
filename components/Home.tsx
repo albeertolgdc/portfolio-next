@@ -5,7 +5,7 @@ import { HeroCanvas, Reveal, BackToTop, Wow, Preloader, Cursor, ScrambleMagnetic
 import { ModelViewer } from "@/components/Widgets";
 import Gallery from "@/components/Gallery";
 import ContactForm from "@/components/ContactForm";
-import { UiDemo, AccessibilityPanel } from "@/components/Showcase";
+import { AccessibilityPanel } from "@/components/Showcase";
 
 export default function Home({ lang }: { lang: Lang }) {
   const t = content[lang];
@@ -57,23 +57,18 @@ export default function Home({ lang }: { lang: Lang }) {
             <ul>{t.mioupet.contributions.map((c) => <li key={c}>{c}</li>)}</ul>
             <div><span className="tag">Unity</span><span className="tag">Firebase</span><span className="tag">C#</span></div>
             <p><Link className="btn" href={lang === "es" ? "/es/proyectos/mioupet" : "/en/projects/mioupet"}>{t.caseStudy}</Link></p>
-            <p><a href="#demo">{lang === "es" ? "▶ Probar la demo jugable de MiouPet" : "▶ Try the playable MiouPet demo"}</a></p>
             <p><a href="https://mangostudiourjc.itch.io/mioupet" target="_blank" rel="noreferrer">{t.download} ↗</a></p>
           </article>
         </div>
       </div></section>
-      <section id="demo" data-reveal data-num="03"><div className="container">
-        <h2 style={{ fontSize: "2.6rem" }}>{lang === "es" ? "MiouPet jugable, aquí mismo" : "Playable MiouPet, right here"}</h2>
-        <UiDemo lang={lang} />
-      </div></section>
-      <section id="lab" data-reveal data-num="04"><div className="container">
+      <section id="lab" data-reveal data-num="03"><div className="container">
         <h2 style={{ fontSize: "2.6rem" }}>{t.labTitle}</h2><p style={{ color: "var(--muted)" }}>{t.labBody}</p>
         <div className="grid">
           <article className="card" data-reveal><ModelViewer src="/assets/models/TerrenoTexture.glb" alt="Crystal Terrain 3D model" /><h3>Crystal Terrain</h3><div><span className="tag">Blender</span><span className="tag">Substance Painter</span></div></article>
           <article className="card" data-reveal><ModelViewer src="/assets/models/PincelFin.glb" alt="Brush Prop 3D model" /><h3>Brush Prop</h3><div><span className="tag">Blender</span><span className="tag">Substance Painter</span></div></article>
         </div>
       </div></section>
-      <section id="concept" data-reveal data-num="05"><div className="container">
+      <section id="concept" data-reveal data-num="04"><div className="container">
         <h2 style={{ fontSize: "2.6rem" }}>{t.conceptTitle}</h2>
         <Gallery lang={lang} />
       </div></section>
@@ -85,7 +80,7 @@ export default function Home({ lang }: { lang: Lang }) {
           <li><strong>2026</strong><span>{lang === "es" ? "Último tramo del grado y búsqueda de prácticas como Technical UI Artist" : "Final stage of my degree, seeking an internship as a Technical UI Artist"}</span></li>
         </ol>
       </div></section>
-      <section id="skills" data-reveal data-num="06"><div className="container">
+      <section id="skills" data-reveal data-num="05"><div className="container">
         <h2>{lang === "es" ? "Habilidades y herramientas" : "Skills & tools"}</h2>
         <div className="grid">
           <article className="card" data-reveal><h3>UI / UX</h3><p>{lang === "es" ? "Diseño de interfaces de juego, sistemas UI en Unity y accesibilidad WCAG." : "Game interface design, Unity UI systems and WCAG accessibility."}</p><div><span className="tag">Unity UI</span><span className="tag">Figma</span><span className="tag">Rive</span></div></article>

@@ -53,19 +53,12 @@ export function Reveal() {
 
 export function BackToTop({ lang }: { lang: string }) {
   const [show, setShow] = useState(false);
-  const [demoVisible, setDemoVisible] = useState(false);
   useEffect(() => {
     const on = () => setShow(window.scrollY > 900);
     window.addEventListener("scroll", on, { passive: true }); on();
-    const demo = document.querySelector("#demo, .demo-phone");
-    let obs: IntersectionObserver | null = null;
-    if (demo) {
-      obs = new IntersectionObserver((es) => es.forEach((e) => setDemoVisible(e.isIntersecting)), { threshold: 0.08 });
-      obs.observe(demo);
-    }
-    return () => { window.removeEventListener("scroll", on); obs?.disconnect(); };
+    return () => window.removeEventListener("scroll", on);
   }, []);
-  if (!show || demoVisible) return null;
+  if (!show) return null;
   return <button className="backtop" aria-label={lang === "es" ? "Volver arriba" : "Back to top"} onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>↑</button>;
 }
 

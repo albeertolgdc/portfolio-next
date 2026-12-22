@@ -25,10 +25,10 @@ export default function Nav({ lang }: { lang: Lang }) {
     return () => { window.removeEventListener("scroll", onScroll); obs.disconnect(); };
   }, []);
   const links = [
-    ["about", t.nav.about], ["projects", t.nav.projects], ["demo", t.nav.demo], ["lab", t.nav.lab], ["concept", t.nav.concept],
+    ["about", t.nav.about], ["projects", t.nav.projects], ["lab", t.nav.lab], ["concept", t.nav.concept],
   ] as const;
   return (
-    <nav>
+    <nav className="site-nav">
       <div className="progress" style={{ transform: `scaleX(${progress})` }} />
       <div className="container">
         <Link className="brand" href={`/${lang}`} onClick={(e) => { const t = taps + 1; setTaps(t); if (t >= 3) { setTaps(0);
