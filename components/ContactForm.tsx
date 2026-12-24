@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { isMobile } from "@/components/ContactLink";
 
 export default function ContactForm({ lang }: { lang: string }) {
   const es = lang === "es";
@@ -9,7 +10,11 @@ export default function ContactForm({ lang }: { lang: string }) {
     e.preventDefault();
     const subject = encodeURIComponent(es ? "Contacto desde tu portfolio" : "Contact from your portfolio");
     const body = encodeURIComponent(`${msg}\n\n— ${name}`);
-    window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=alberto.lopezgdc@gmail.com&su=${subject}&body=${body}`, "_blank", "noopener,noreferrer");
+    if (isMobile()) {
+      window.location.href = `mailto:alberto.lopezgdc@gmail.com?subject=${subject}&body=${body}`;
+    } else {
+      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=alberto.lopezgdc@gmail.com&su=${subject}&body=${body}`, "_blank", "noopener,noreferrer");
+    }
   };
   return (
     <section id="contact" data-reveal><div className="container"><div className="about">

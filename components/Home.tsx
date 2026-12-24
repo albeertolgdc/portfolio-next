@@ -5,6 +5,7 @@ import { HeroCanvas, Reveal, BackToTop, Wow, Preloader, Cursor, ScrambleMagnetic
 import { ModelViewer } from "@/components/Widgets";
 import Gallery from "@/components/Gallery";
 import ContactForm from "@/components/ContactForm";
+import ContactLink from "@/components/ContactLink";
 import { AccessibilityPanel } from "@/components/Showcase";
 
 export default function Home({ lang }: { lang: Lang }) {
@@ -32,7 +33,7 @@ export default function Home({ lang }: { lang: Lang }) {
         <p><span className="available"><span className="dot-live" />{lang === "es" ? "Disponible para prácticas" : "Available for internships"}</span></p>
         <p><a className="btn" style={{ borderRadius: 999 }} href="https://www.artstation.com/albeertolgc" target="_blank" rel="noreferrer">ArtStation Portfolio ↗</a></p>
         <p><a href={lang === "es" ? "/assets/docs/CV%20en%20espa%C3%B1ol.pdf" : "/assets/docs/CV%20in%20English.pdf"} target={lang === "es" ? "_blank" : undefined} rel={lang === "es" ? "noreferrer" : undefined} style={{ borderBottom: "1px solid #666", textDecoration: "none", paddingBottom: 4 }}>{lang === "es" ? "Descargar CV completo" : "Download full CV"} →</a></p>
-        <a className="btn solid" href="https://mail.google.com/mail/?view=cm&fs=1&to=alberto.lopezgdc@gmail.com" target="_blank" rel="noreferrer">{t.contact}</a>
+        <ContactLink className="btn solid">{t.contact}</ContactLink>
       </div></div></section>
       <div className="marquee" aria-hidden="true"><div className="marquee-track">{Array.from({length:2}).map((_,k)=>(<span key={k}>UNITY ✦ FIGMA ✦ RIVE ✦ BLENDER ✦ SUBSTANCE PAINTER ✦ C# ✦ FIREBASE ✦ WCAG ✦&nbsp;</span>))}</div></div>
       <section className="manifesto" data-reveal><div className="container"><p className="manifesto-text">{lang === "es" ? "Diseño interfaces que se sienten vivas." : "I design interfaces that feel alive."}</p><p className="signature">— BERTYY</p></div></section>
@@ -91,7 +92,7 @@ export default function Home({ lang }: { lang: Lang }) {
       </div></section>
       <ContactForm lang={lang} />
       <footer><div className="container">
-        <p><a href="https://github.com/albeertolgdc" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.artstation.com/albeertolgc" target="_blank" rel="noreferrer">ArtStation</a> · <a href="https://mail.google.com/mail/?view=cm&fs=1&to=alberto.lopezgdc@gmail.com" target="_blank" rel="noreferrer">Email</a></p>
+        <p><a href="https://github.com/albeertolgdc" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.artstation.com/albeertolgc" target="_blank" rel="noreferrer">ArtStation</a> · <ContactLink>Email</ContactLink></p>
         <p>{t.footer}</p>
       </div><div className="big-footer" aria-hidden="true">BERTYY WORKS</div></footer>
       <BackToTop lang={lang} />
