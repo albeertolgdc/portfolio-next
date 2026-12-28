@@ -6,8 +6,13 @@ export default function ContactForm({ lang }: { lang: string }) {
   const es = lang === "es";
   const [name, setName] = useState("");
   const [msg, setMsg] = useState("");
+  const [error, setError] = useState("");
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!name.trim() && !msg.trim()) { setError(es ? "Faltan tu nombre y el mensaje." : "Your name and message are missing."); return; }
+    if (!name.trim()) { setError(es ? "Falta tu nombre." : "Your name is missing."); return; }
+    if (!msg.trim()) { setError(es ? "Falta el mensaje: escribe qué necesitas." : "The message is missing: write what you need."); return; }
+    setError("");
     const subject = encodeURIComponent(es ? "Contacto desde tu portfolio" : "Contact from your portfolio");
     const body = encodeURIComponent(`${msg}\n\n— ${name}`);
     if (isMobile()) {
@@ -20,9 +25,10 @@ export default function ContactForm({ lang }: { lang: string }) {
     <section id="contact" data-reveal><div className="container"><div className="about">
       <h2 style={{ fontSize: "2.4rem" }}>{es ? "Contacto" : "Contact"}</h2>
       <p>{es ? "¿Buscas un Technical UI Artist para prácticas o un proyecto? Escríbeme." : "Looking for a Technical UI Artist for an internship or a project? Write to me."}</p>
-      <form className="contact-form" onSubmit={submit}>
-        <label>{es ? "Tu nombre" : "Your name"}<input value={name} onChange={(e) => setName(e.target.value)} required autoComplete="name" /></label>
-        <label>{es ? "Mensaje" : "Message"}<textarea value={msg} onChange={(e) => setMsg(e.target.value)} required rows={5} /></label>
+      <form className="contact-form" onSubmit={submit} noValidate>
+        <label>{es ? "Tu nombre" : "Your name"}<input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" aria-invalid={!!error && !name.trim()} /></label>
+        <label>{es ? "Mensaje" : "Message"}<textarea value={msg} onChange={(e) => setMsg(e.target.value)} rows={5} aria-invalid={!!error && !msg.trim()} /></label>
+        {error && <p className="form-error" role="alert">{error}</p>}
         <button className="btn solid" type="submit">{es ? "Enviar correo" : "Send email"}</button>
       </form>
     </div></div></section>
