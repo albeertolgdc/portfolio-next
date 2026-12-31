@@ -270,3 +270,15 @@ html.a11y-contrast .hero h1, html.a11y-contrast .manifesto-text { background:non
 .form-error::before { content:"⚠ "; }
 /* 17: comillas colgantes donde hay cita (manifiesto) */
 .manifesto-text { hanging-punctuation:first last; }
+
+/* --- Reel 17 tips (31-12): lo que faltaba de la auditoría del 28 --- */
+/* 15: pantallas completas en svh, sin saltos al ocultarse la barra del navegador móvil */
+header.hero { min-height:100vh; min-height:100svh; }
+/* 9: el resaltado activo sobresale del texto sin desplazarlo */
+.site-nav a.navlink { padding:.35rem .65rem; margin:0 -.65rem; border-radius:999px; }
+.site-nav a.navlink.active { background:rgba(255,90,120,.16); border-bottom:none; box-shadow:inset 0 0 0 1px rgba(255,90,120,.45); }
+::selection { background:#ff5a78; color:#fff; }
+@media (max-width:760px){ .site-nav a.navlink { margin:0; } }
+/* 8: fundido de grupo en los bordes del marquee y del arte del hero, no corte seco */
+.marquee { -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); }
+.hero-art { -webkit-mask-image:linear-gradient(to top,#000 30%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.18) 78%,transparent); mask-image:linear-gradient(to top,#000 30%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.18) 78%,transparent); }

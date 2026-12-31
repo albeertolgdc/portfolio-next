@@ -33,7 +33,7 @@ export default function Nav({ lang }: { lang: Lang }) {
       <div className="container">
         <Link className="brand" href={`/${lang}`} onClick={(e) => { const t = taps + 1; setTaps(t); if (t >= 3) { setTaps(0);
           const canvas = document.createElement("canvas");
-          canvas.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:80";
+          canvas.style.cssText = "position:fixed;inset:0;width:100vw;height:100svh;pointer-events:none;z-index:80";
           canvas.width = innerWidth; canvas.height = innerHeight; document.body.appendChild(canvas);
           const ctx = canvas.getContext("2d")!;
           const colors = ["#ff5a78", "#ffb86b", "#ff2e63", "#ffffff", "#c77dff"];
