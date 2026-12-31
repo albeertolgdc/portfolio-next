@@ -35,7 +35,7 @@ export default function Home({ lang }: { lang: Lang }) {
         <p><a href={lang === "es" ? "/assets/docs/CV%20en%20espa%C3%B1ol.pdf" : "/assets/docs/CV%20in%20English.pdf"} target={lang === "es" ? "_blank" : undefined} rel={lang === "es" ? "noreferrer" : undefined} style={{ borderBottom: "1px solid #666", textDecoration: "none", paddingBottom: 4 }}>{lang === "es" ? "Descargar CV completo" : "Download full CV"} →</a></p>
         <ContactLink className="btn solid">{t.contact}</ContactLink>
       </div></div></section>
-      <div className="marquee" aria-hidden="true"><div className="marquee-track">{Array.from({length:2}).map((_,k)=>(<span key={k}>UNITY ✦ FIGMA ✦ RIVE ✦ BLENDER ✦ SUBSTANCE PAINTER ✦ C# ✦ FIREBASE ✦ WCAG ✦&nbsp;</span>))}</div></div>
+      <div className="marquee" aria-hidden="true"><div className="marquee-track">{Array.from({length:4}).map((_,k)=>(<span key={k}>UNITY ✦ FIGMA ✦ RIVE ✦ BLENDER ✦ SUBSTANCE PAINTER ✦ C# ✦ FIREBASE ✦ WCAG ✦&nbsp;</span>))}</div></div>
       <section className="manifesto" data-reveal><div className="container"><p className="manifesto-text">{lang === "es" ? "Diseño interfaces que se sienten vivas." : "I design interfaces that feel alive."}</p><p className="signature">— BERTYY</p></div></section>
       <section id="projects" data-reveal data-num="02"><div className="container">
         <h2 style={{ fontSize: "2.6rem" }}>{t.projectsTitle}</h2>
