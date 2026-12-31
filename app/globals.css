@@ -285,3 +285,13 @@ header.hero { min-height:100vh; min-height:100svh; }
 /* Menú hamburguesa completo: trayectoria, habilidades y contacto solo en móvil (en escritorio no caben) */
 .site-nav a.navlink-extra { display:none; }
 @media (max-width:760px){ .site-nav a.navlink-extra { display:block; } }
+/* Los 7 enlaces también en escritorio: etiquetas cortas, menos hueco y hamburguesa bajo 1024px */
+.site-nav a.navlink-extra { display:inline-block; }
+.navlinks { gap:1rem; }
+.site-nav a.navlink { font-size:.9rem; white-space:nowrap; }
+@media (max-width:1024px){
+  .burger{display:block}
+  .navlinks{display:none; position:absolute; top:64px; left:0; right:0; flex-direction:column; padding:1rem 1.25rem; background:rgba(5,5,5,.97); border-bottom:1px solid var(--line)}
+  .navlinks.open{display:flex}
+  .site-nav a.navlink{display:block; padding:.5rem .65rem; margin:0}
+}
