@@ -298,3 +298,5 @@ header.hero { min-height:100vh; min-height:100svh; }
 /* Nombres completos en hamburguesa (móvil/tablet), cortos en barra de escritorio */
 .nav-label-full { display:none; }
 @media (max-width:1024px){ .nav-label-short{display:none} .nav-label-full{display:inline} }
+/* BERTYY WORKS del pie: que quepa entero en pantallas estrechas */
+.big-footer { font-size:clamp(2.2rem,10.2vw,11rem); letter-spacing:.02em; }
