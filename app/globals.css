@@ -282,3 +282,6 @@ header.hero { min-height:100vh; min-height:100svh; }
 /* 8: fundido de grupo en los bordes del marquee y del arte del hero, no corte seco */
 .marquee { -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); }
 .hero-art { -webkit-mask-image:linear-gradient(to top,#000 30%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.18) 78%,transparent); mask-image:linear-gradient(to top,#000 30%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.18) 78%,transparent); }
+/* Menú hamburguesa completo: trayectoria, habilidades y contacto solo en móvil (en escritorio no caben) */
+.site-nav a.navlink-extra { display:none; }
+@media (max-width:760px){ .site-nav a.navlink-extra { display:block; } }
