@@ -2,7 +2,7 @@ export type Lang = "es" | "en";
 
 export const content = {
   es: {
-    nav: { about: "Sobre mí", projects: "Proyectos UI", lab: "Laboratorio 3D", concept: "Concept & Ilustración", journey: "Trayectoria", skills: "Habilidades", contact: "Contacto" },
+    nav: { about: "Sobre mí", projects: "Proyectos UI", lab: "Laboratorio 3D", concept: "Concept & Ilustración", journey: "Trayectoria", skills: "Habilidades", contact: "Contacto", journeyFull: "Mi trayectoria", skillsFull: "Habilidades y herramientas" },
     heroKicker: "Technical UI Artist & Developer • UI Design • 3D Worlds",
     heroCta: "Ver proyectos UI",
     aboutKicker: "La persona detrás del código",
@@ -40,7 +40,7 @@ export const content = {
     },
   },
   en: {
-    nav: { about: "About me", projects: "UI Projects", lab: "3D Lab", concept: "Concept & Illustration", journey: "Journey", skills: "Skills", contact: "Contact" },
+    nav: { about: "About me", projects: "UI Projects", lab: "3D Lab", concept: "Concept & Illustration", journey: "Journey", skills: "Skills", contact: "Contact", journeyFull: "My journey", skillsFull: "Skills & tools" },
     heroKicker: "Technical UI Artist & Developer • UI Design • 3D Worlds",
     heroCta: "View UI projects",
     aboutKicker: "The person behind the code",

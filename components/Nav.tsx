@@ -25,8 +25,8 @@ export default function Nav({ lang }: { lang: Lang }) {
     return () => { window.removeEventListener("scroll", onScroll); obs.disconnect(); };
   }, []);
   const links = [
-    ["about", t.nav.about, false], ["projects", t.nav.projects, false], ["lab", t.nav.lab, false], ["concept", t.nav.concept, false],
-    ["journey", t.nav.journey, true], ["skills", t.nav.skills, true], ["contact", t.nav.contact, true],
+    ["about", t.nav.about, false, ""], ["projects", t.nav.projects, false, ""], ["lab", t.nav.lab, false, ""], ["concept", t.nav.concept, false, ""],
+    ["journey", t.nav.journey, true, t.nav.journeyFull], ["skills", t.nav.skills, true, t.nav.skillsFull], ["contact", t.nav.contact, true, ""],
   ] as const;
   return (
     <nav className="site-nav">
@@ -48,8 +48,8 @@ export default function Nav({ lang }: { lang: Lang }) {
           requestAnimationFrame(tick);
         } }}><img src="/assets/logo.png" alt="" width={34} height={34} style={{ verticalAlign: "middle", marginRight: 8, borderRadius: 6 }} />BERTYY <span>WORKS</span></Link>
         <div className={`navlinks${open ? " open" : ""}`}>
-          {links.map(([id, label, extra]) => (
-            <a key={id} className={`navlink${extra ? " navlink-extra" : ""}${active === id ? " active" : ""}`} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>
+          {links.map(([id, label, extra, full]) => (
+            <a key={id} className={`navlink${extra ? " navlink-extra" : ""}${active === id ? " active" : ""}`} href={`#${id}`} onClick={() => setOpen(false)}>{full ? <><span className="nav-label-short">{label}</span><span className="nav-label-full">{full}</span></> : label}</a>
           ))}
         </div>
         <Link className="lang" href={`/${other}`} aria-label="Switch language">{other.toUpperCase()}</Link>
